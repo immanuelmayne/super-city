@@ -13,9 +13,6 @@ html,body{height:100%;margin:0;overflow:hidden;background:#87ceeb;font:14px syst
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 button{border:1px solid var(--bd);background:var(--pn);color:var(--fg);border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;padding:0}
 #bar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;display:flex;gap:6px}
-#act{position:fixed;right:10px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:160px;display:flex;flex-direction:row-reverse;flex-wrap:wrap-reverse;align-items:center;gap:8px}
-#act button{width:44px;height:44px;font-size:20px}#act #bT{width:54px;height:54px;font-size:24px;border-width:2px}
-#drv,#boat,#fly,#fl,#slp{display:none}
 #pn{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));right:10px;width:224px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;display:none}
 .r{display:flex;gap:5px;align-items:center;margin:6px 0;flex-wrap:wrap}
 .s{width:26px;height:26px;font-size:13px}
@@ -25,19 +22,26 @@ button{border:1px solid var(--bd);background:var(--pn);color:var(--fg);border-ra
 #js{position:fixed;left:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:100px;height:100px;border-radius:50%;background:var(--pn);border:1px solid var(--bd);touch-action:none}
 #kn{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#3498db}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
-#sayb{position:fixed;left:10px;right:10px;bottom:calc(140px + env(safe-area-inset-bottom,0px));display:none;gap:6px;z-index:5}
+#drv{position:fixed;right:58px;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:none}
+#boat,#fly{position:fixed;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:none}
+#boat{right:10px}#fly{right:58px}
+#fl{position:fixed;left:68px;bottom:calc(136px + env(safe-area-inset-bottom,0px));display:none}
+#stg{position:fixed;left:20px;bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+#job{position:fixed;right:106px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#say{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#sayb{position:fixed;left:10px;right:10px;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:none;gap:6px;z-index:5}
 #sayb.on{display:flex}
 #sayb input{flex:1;min-width:0;padding:8px 14px;border-radius:19px;border:1px solid var(--bd);background:var(--pn);color:var(--fg);font-size:16px}
-#bars{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top,0px));display:grid;gap:4px;font-size:13px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:7px 10px;box-sizing:border-box;max-width:130px}.br{display:flex;align-items:center;gap:6px}.br i{display:block;width:80px;height:8px;border-radius:4px;background:#0002;overflow:hidden}.br b{display:block;height:100%;width:100%}
-#hud{font-size:13px;line-height:1.5;padding-top:4px;margin-top:2px;border-top:1px solid var(--bd)}
+#slp{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none}
+#bars{position:fixed;left:10px;top:calc(12px + env(safe-area-inset-top,0px));display:grid;gap:5px;font-size:15px}.br{display:flex;align-items:center;gap:5px}.br i{display:block;width:86px;height:9px;border-radius:5px;background:var(--pn);border:1px solid var(--bd);overflow:hidden}.br b{display:block;height:100%;width:100%}
+#hud{position:fixed;right:10px;bottom:calc(24px + env(safe-area-inset-bottom,0px));white-space:nowrap;background:var(--pn);border:1px solid var(--bd);border-radius:19px;padding:0 12px;height:38px;line-height:38px;font-size:14px}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="bar"><button id="bC" title="Style">🎨</button><button id="bB" title="Build">🏠</button><button id="bM" title="Shop">🛒</button><button id="job" title="Jobs">💼</button><button id="stg" title="Settings">⚙️</button></div>
-<div id="bars"><div class="br">🍖<i><b id="fb" style="background:#e67e22"></b></i></div><div class="br">💧<i><b id="wb" style="background:#3498db"></b></i></div><div class="br">❤️<i><b id="hb" style="background:#e74c3c"></b></i></div><div class="br"><span id="clk"></span></div><div id="hud">🪵 0</div></div><div id="pn"></div><div id="toast"></div>
-<div id="js"><div id="kn"></div></div><div id="sayb"><input id="sin" maxlength="60" placeholder="Say something…"><button id="sgo">➤</button></div>
-<div id="act"><button id="bT" title="Travel">🏙</button><button id="say" title="Say">💬</button><button id="drv" title="Drive">🚗</button><button id="boat" title="Sail">⛵</button><button id="fly" title="Fly">✈️</button><button id="slp" title="Sleep">🛌</button><button id="fl" title="Flashlight">🔦</button></div><div id="fade"></div>
-<script src="three.min.js"></script>
-<script>
+<div id="bar"><button id="bC">🎨</button><button id="bB">🏠</button><button id="bT">🏙</button><button id="bM">🛒</button><button id="bI">ⓘ</button></div>
+<div id="bars"><div class="br">🍖<i><b id="fb" style="background:#e67e22"></b></i></div><div class="br">💧<i><b id="wb" style="background:#3498db"></b></i></div><div class="br">❤️<i><b id="hb" style="background:#e74c3c"></b></i></div><div class="br"><span id="clk"></span></div></div><div id="hud">🪵 0</div><div id="pn"></div><div id="toast"></div>
+<div id="js"><div id="kn"></div></div><div id="sayb"><input id="sin" maxlength="60" placeholder="Say something…"><button id="sgo">➤</button></div><button id="fl">🔦</button><button id="boat">⛵</button><button id="fly">✈️</button><button id="stg">⚙️</button><button id="job">💼</button><button id="drv">🚗</button><button id="say">💬</button><button id="slp">🛌</button><div id="fade"></div>
+<script type="module">
+import * as THREE from 'three';
 const $=i=>document.getElementById(i),rnd=Math.random,pick=a=>a[rnd()*a.length|0];
 const S={name:'Hero',skin:'#f1c27d',shirt:'#e74c3c',pants:'#2c3e50',hat:1,hc:'#e67e22',house:null,fl:1,wood:0,b:[],r:14,bt:1,gold:0,silver:0,cash:0,food:100,water:100,tm:.2,hp:100,job:null,js:{},car:0,cc:'#e74c3c',cd:0,tl:[],g:'boy',boat:0,tk:0,snd:1,mus:1,dc:[],dt:0,acc:[],fon:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('supercity')||'{}'))}catch(e){}
@@ -150,7 +154,7 @@ function panel(w){const p=$('pn');if(open==w){shut();return}open=w;p.style.displ
  :`<div class="r">🎨${sw('hc',HC)}</div><div class="r">${[0,1,2,3].map(i=>`<button class="s${S.bt==i?' on':''}" data-a="t${i}">${['🛖','🏠','🏢','🏪'][i]}</button>`).join('')}<button class="s" data-a="dco">🛋️</button><button class="s" data-a="tl">🧱</button><button class="s" data-a="dm">🗑</button><button class="s" data-a="ex">🏝</button><button class="s" data-a="pl">📍</button><button class="s" id="i1">ⓘ</button></div>`}
 $('pn').oninput=e=>{if(e.target.id=='nm'){S.name=e.target.value;save()}};
 $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,w=open;
- if(b.id=='i1')return toast(w=='d'?'Pick furniture, then tap your island or inside a building to place it. Tap an item again to rotate it. 🗑 mode removes items for half back. Prices run from $8 to $150.':w=='g'?'Move: joystick or WASD · Look: drag (up = sky) · Zoom: mouse wheel. Top: 🎨 style · 🏠 build · 🛒 shop · 💼 jobs · ⚙️ settings. Bottom right: 🏙/🏝 travel · 💬 talk, plus 🚗 ⛵ ✈️ 🛌 🔦 when you can use them. Here: boy or girl, 🔊 sound, 🎵 music.':w=='j'?'Pick or type any job, tap ⚒ for a task and follow the beacon (taxi drivers need a car; city tasks pay 1.5×). You get a uniform and level up every 5 tasks.':w=='n'?'💬 chat, 👋 wave, 🎁 give 1 🪵, 🪵 sell 1 🪵. Friends pay more than the market.':w=='m'?'Sell 🪵 for $6 each; buy 🍖 ($10, +40) and 💧 ($5, +40). Works near a 🏪 shop or the city market stall. At 0 food or water you move at half speed. ⛵ boat $1,000 (sail around the island), ✈️ flight $1,000,000 (one trip).':w=='c'?'Pick colors and a hat to restyle your hero. Everything saves automatically. Tap the accessories to wear them; 🔦 is a flashlight you can switch on and off.':'Chop trees for 🪵. Pick a color and a building (🛖 8, 🏠 15, 🏢 30, 🏪 12 wood), tap 📍, then tap the island as often as you like. 🗑 demolishes for half back. 🏝 grows the island. Sell 🪵 at a 🏪 shop (🛒 in the top bar). 🧱 city tiles (2 🪵) stop trees growing; 🗑 removes them.');
+ if(b.id=='i1')return toast(w=='d'?'Pick furniture, then tap your island or inside a building to place it. Tap an item again to rotate it. 🗑 mode removes items for half back. Prices run from $8 to $150.':w=='g'?'Choose boy or girl. 🔊 turns sound effects on or off, 🎵 turns the music on or off.':w=='j'?'Pick or type any job, tap ⚒ for a task and follow the beacon (taxi drivers need a car; city tasks pay 1.5×). You get a uniform and level up every 5 tasks. Police: if a car runs you over or crashes into you, the driver pays you $150.':w=='n'?'💬 chat, 👋 wave, 🎁 give 1 🪵, 🪵 sell 1 🪵. Friends pay more than the market.':w=='m'?'Sell 🪵 for $6 each; buy 🍖 ($10, +40) and 💧 ($5, +40). Works near a 🏪 shop or the city market stall. At 0 food or water you move at half speed. ⛵ boat $1,000 (sail around the island), ✈️ flight $1,000,000 (one trip).':w=='c'?'Pick colors and a hat to restyle your hero. Everything saves automatically. Tap the accessories to wear them; 🔦 is a flashlight you can switch on and off.':'Chop trees for 🪵. Pick a color and a building (🛖 8, 🏠 15, 🏢 30, 🏪 12 wood), tap 📍, then tap the island as often as you like. 🗑 demolishes for half back. 🏝 grows the island. Sell 🪵 at a 🏪 shop (🛒 in the top bar). 🧱 city tiles (2 🪵) stop trees growing; 🗑 removes them.');
  if(d.k){S[d.k]=d.k=='hat'?+d.v:d.v;save();d.k=='hc'||setMe()}
  if(d.ac){const i=S.acc.indexOf(d.ac);if(i<0)S.acc.push(d.ac);else S.acc.splice(i,1);if(d.ac=='fl'&&i<0)S.fon=1;save();setMe();me.visible=!driving}
  if(d.a&&/^t\d$/.test(d.a)){S.bt=+d.a[1];save();toast(T[S.bt].n+' · 🪵 '+T[S.bt].c)}
@@ -187,6 +191,7 @@ $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.da
 $('bC').onclick=()=>panel('c');
 $('bB').onclick=()=>where=='h'?panel('b'):toast('Go to your home island to build 🏝');
 $('bT').onclick=()=>go(where=='h'?'c':'h');
+$('bI').onclick=()=>toast('Move: joystick or WASD · Look: drag (up = sky) · 💬 say something · 🎨 style · 🏠 build · 🏙/🏝 travel',6000);
 // INPUT
 const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=1);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 let jx=0,jy=0;const J=$('js'),K=$('kn');
@@ -194,8 +199,7 @@ function jm(e){const r=J.getBoundingClientRect(),mx=r.width/2;let dx=e.clientX-r
 J.onpointerdown=e=>{J.setPointerCapture(e.pointerId);jm(e);J.onpointermove=jm};
 J.onpointerup=J.onpointercancel=()=>{J.onpointermove=null;jx=jy=0;K.style.transform=''};
 let yaw=0,pit=.45,dist=10,dr=null;
-cv.onpointerdown=e=>{const sb=$('sayb');if(open||sb.classList.contains('on')){shut();sb.classList.remove('on');$('sin').blur();dr=null;return}// a tap on the world first collapses open menus
- dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)};
+cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;yaw-=dx*.006;pit=Math.max(-.6,Math.min(1.3,pit+dy*.005))};
 function demo(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);const h=rc.intersectObjects(bg,true)[0],th=rc.intersectObjects(tg)[0];const dh=rc.intersectObjects(dg,true)[0];if(dh&&(!h||dh.distance<h.distance)&&(!th||dh.distance<th.distance))return delDec(dh.object);if(th&&(!h||th.distance<h.distance))return delTile(th.object);if(!h)return;let g=h.object;while(!g.userData.b)g=g.parent;const b=g.userData.b,r=T[b.t].c>>1;
  S.wood+=r;S.b.splice(S.b.indexOf(b),1);home.remove(g);bg.splice(bg.indexOf(g),1);save();hud();toast('Demolished +'+r+' 🪵')}
@@ -245,7 +249,7 @@ function carsHit(dt){if(myCar){if(driving){myCar.position.set(me.position.x,0,me
  if(hit>0){hit-=dt;me.rotation.x=-Math.PI/2;me.position.y=.3;if(hit<=0){me.rotation.x=0;me.position.y=0}}
  else if(where=='c'&&hcd<=0&&!driving&&!(flying>0)){const p=me.position;for(const c of cars){const u=c.userData,hx=u.ax?1.3:2,hz=u.ax?2:1.3;
   if(Math.abs(p.x-c.position.x)<hx&&Math.abs(p.z-c.position.z)<hz){S.hp-=40;hit=1.2;hcd=2.5;sfx('crash');if(u.ax)p.z=Math.max(-65,Math.min(65,p.z+u.dir*3.5));else p.x=Math.max(-65,Math.min(65,p.x+u.dir*3.5));toast('🚗 You got run over!',2000);
-   if(S.hp<=0){S.hp=60;S.cash>>=1;setTimeout(()=>{toast('You woke up at home and lost half your cash 💔',4000);go('h')},900)}break}}}
+   if(S.hp<=0){S.hp=60;S.cash>>=1;setTimeout(()=>{toast('You woke up at home and lost half your cash 💔',4000);go('h')},900)}else copPay('You got run over!');break}}}
  $('hb').style.width=Math.max(0,S.hp)+'%'}
 let driving=false,working=0,myCar=null,carW='h';let shake=0,ccd=0,mis=null,dispT=4;
 function cancelMis(m){if(!mis)return;if(mis.g.parent)mis.g.parent.remove(mis.g);if(mis.fx&&mis.fx.parent)mis.fx.parent.remove(mis.fx);mis.st.forEach(s=>{if(s.g){const n=s.g.userData.n;n.thief=0;n.follow=0;n.talk=0;if(n.down>0)n.down=.01;s.g.visible=true;if(s.g.userData.bub){s.g.remove(s.g.userData.bub);s.g.userData.bub=null}}});mis=null;working=0;hud();if(m)toast(m)}
@@ -303,10 +307,6 @@ function startMis(a){if(mis)return a?0:toast('You already have a task');const k=
 let boating=false,boat=null,flying=0,plane=null,fy={};
 function mkBoat(){const g=new THREE.Group();g.add(box(2.2,.7,5,'#8b5a2b',0,.35,0),box(1.6,.5,1.6,'#c9a063',0,.95,-.8),box(.15,3.2,.15,'#444444',0,2.2,.8),box(.1,2.6,1.7,'#ffffff',0,2.3,1.6));return g}
 function mkPlane(){const g=new THREE.Group();g.add(box(1.4,1.2,7,'#eeeeee',0,0,0),box(10,.25,1.8,'#cc3333',0,0,.5),box(3.4,.2,1.2,'#cc3333',0,.4,-3),box(.2,1.6,1.2,'#cc3333',0,.9,-3),box(1,.7,1.4,'#99ccff',0,.7,1.8));return g}
-function toggleBoat(){if(!S.boat||sleeping||driving||flying>0)return;
- if(boating){if(Math.hypot(me.position.x,me.position.z)>S.r+7)return toast('Sail closer to the island to dock');boating=false;me.position.set(0,0,S.r-2);return toast('Docked')}
- if(where!='h')return;if(Math.hypot(me.position.x,me.position.z)<S.r-7)return toast('Walk to the shore to board your boat');
- if(!boat){boat=mkBoat();sc.add(boat)}boating=true;me.position.set(0,-2.6,S.r+9);me.rotation.y=0;boat.visible=true;toast('Sailing \u26f5 \u2014 tap again near the island to dock',3500)}
 function boatSync(){if(!boat)return;if(boating){boat.position.set(me.position.x,-3.1+Math.sin(performance.now()/400)*.08,me.position.z);boat.rotation.y=me.rotation.y;me.position.y=-2.6}else{boat.visible=where=='h'}}
 function startFlight(){if(!(S.tk>0)||flying>0||sleeping||driving||boating||me.position.y>.5)return;S.tk--;save();
  if(!plane){plane=mkPlane();plane.rotation.order='YXZ';sc.add(plane)}
@@ -421,6 +421,7 @@ function pedWait(g,n,dt){if(n.thief||where!='c')return false;for(const c of cars
  if(d<4.6||d-st>=4.6)return false;const ca=1-n.ax;if(pedS(ca)!='w')return true;
  const px=g.position.x,pz=g.position.z;for(const c of cars){const v=c.userData;if(v.ax==ca&&(v.v||0)>1&&Math.hypot(c.position.x-px,c.position.z-pz)<11)return true}return false}
 function isCop(){return !!S.job&&jobKind()=='police'}
+function copPay(why){if(!isCop())return;earn(150);save();hud();toast('💵 '+why+' The driver paid you $150',3500)}
 {const g=new THREE.Group();g.add(box(8,4,5,'#cfd8e8',0,2,0),box(8.4,.4,5.4,'#1f3a93',0,4.2,0),box(3,.8,.2,'#1f3a93',0,3.3,-2.6),box(1.4,2.2,.15,'#2a3550',0,1.1,-2.55),box(.8,.5,.8,'#ff2222',-1.5,4.7,0),box(.8,.5,.8,'#2266ff',1.5,4.7,0));g.position.set(19,0,20.5);city.add(g);bubble(g,'\ud83d\ude94 Police',99999);bld.push({x:19,z:20.5,h:4.6,st:1})}
 {const g=new THREE.Group();g.add(box(3.3,.15,3.3,'#555555',0,2.65,0),box(3,.1,3,'#444444',0,.05,0));for(let i=-1;i<=1;i++){g.add(box(.1,2.6,.1,'#888888',i*1.5,1.3,-1.5),box(.1,2.6,.1,'#888888',i*1.5,1.3,1.5),box(.1,2.6,.1,'#888888',-1.5,1.3,i*1.5),box(.1,2.6,.1,'#888888',1.5,1.3,i*1.5))}g.position.set(9.5,0,20.5);city.add(g);bubble(g,'\u26d3\ufe0f Jail',99999);bld.push({x:9.5,z:20.5,h:2.1,st:1})}
 const tg=[];
@@ -439,11 +440,11 @@ function toggleCar(){if(!S.car||sleeping||flying>0||boating)return;if(!driving&&
  if(driving){driving=false;carW=where;me.visible=true;me.position.set(myCar.position.x+2.5*Math.cos(me.rotation.y),0,myCar.position.z-2.5*Math.sin(me.rotation.y));if(blocked(me.position.x,me.position.z))me.position.set(myCar.position.x,0,myCar.position.z);return toast('Parked')}
  if(!myCar){myCar=mkCarMesh(S.cc);sc.add(myCar)}myCar.position.set(me.position.x,0,me.position.z);myCar.rotation.y=me.rotation.y;myCar.visible=true;driving=true;me.visible=false;toast('Driving 🚗 — tap again to park')}
 function dieNow(msg){S.hp=60;S.cash>>=1;if(driving){driving=false;me.visible=true}setTimeout(()=>{toast(msg,4000);go('h')},900)}
-function crash(){if(ccd>0)return;ccd=2;shake=.6;sfx('crash');S.cd=Math.min(100,S.cd+15);S.hp-=10;toast('💥 Crash! Car damage '+S.cd+'%',2500);
+function crash(byCar){if(ccd>0)return;ccd=2;shake=.6;sfx('crash');S.cd=Math.min(100,S.cd+15);S.hp-=10;toast('💥 Crash! Car damage '+S.cd+'%',2500);
  if(S.hp<=0)return dieNow('You crashed and woke up at home, half your cash gone 💔');
- if(S.cd>=100){toggleCar();toast('Your car is wrecked — repair it at a shop 🔧')}}
+ if(byCar)copPay('A car crashed into you!');if(S.cd>=100){toggleCar();toast('Your car is wrecked — repair it at a shop 🔧')}}
 function driveHit(){if(!driving||where!='c'||hit>0)return;const p=me.position;
- for(const c of cars){const u=c.userData;if(!(u.stop>0)&&Math.hypot(p.x-c.position.x,p.z-c.position.z)<2.8){u.stop=2.5;const a=Math.atan2(p.x-c.position.x,p.z-c.position.z),nx=p.x+Math.sin(a)*2,nz=p.z+Math.cos(a)*2;if(!blocked(nx,nz)){p.x=nx;p.z=nz}crash();return}}
+ for(const c of cars){const u=c.userData;if(!(u.stop>0)&&Math.hypot(p.x-c.position.x,p.z-c.position.z)<2.8){u.stop=2.5;const a=Math.atan2(p.x-c.position.x,p.z-c.position.z),nx=p.x+Math.sin(a)*2,nz=p.z+Math.cos(a)*2;if(!blocked(nx,nz)){p.x=nx;p.z=nz}crash(1);return}}
  for(const g of npcs){const n=g.userData.n;if(!(n.down>0)&&Math.hypot(p.x-g.position.x,p.z-g.position.z)<2){n.down=3;if(!n.name){n.name=pick(NM);n.fr=0}n.fr=0;if(isCop())toast('You hit '+n.name+'! No fine for officers',3000);else{pay(25);toast('You hit '+n.name+'! Fined $25',3000)}bubble(g,'Ouch! Watch it!',3);shake=.3;return}}}
 function startMisOld(){if(mis)return toast('You already have a task');const k=jobKind(),J=JB[k];if(k=='taxi'&&!driving)return toast('Taxi drivers need a car — tap 🚗 first');
  let x=0,z=0;if(where=='c'){const l=(Math.floor(rnd()*5)-2)*28,a=rnd()*100-50;if(rnd()<.5){x=a;z=l}else{x=l;z=a}}else{const a=rnd()*6.28,r=3+rnd()*(S.r-9);x=Math.cos(a)*r;z=Math.sin(a)*r;if(blocked(x,z)){x=0;z=0}}
@@ -501,5 +502,5 @@ const sendSay=()=>{const i=$('sin');say(i.value);i.value='';$('sayb').classList.
 $('sgo').onclick=sendSay;$('sin').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')sendSay()};$('sin').onkeyup=e=>e.stopPropagation();
 $('slp').onclick=()=>{if(sleeping)return wake();if(Math.sin(S.tm*6.2832)>=.1)return toast('Too bright to sleep \u2014 wait for night \ud83c\udf19');if(bedOf)startSleep(bedOf)};
 hud();toast(S.b.length?'Welcome back, '+S.name+'!':'Welcome! Walk up to a tree and tap it to chop 🪵 (need 10), then 🏠 to build your first house.',6000);
-</script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!window.Capacitor)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body></html>

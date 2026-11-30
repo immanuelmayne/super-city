@@ -1,7 +1,7 @@
 {
-  "appId": "com.YOURNAME.supercity",
+  "appId": "io.github.immanuelmayne.supercity",
   "appName": "Super City",
-  "webDir": "www",
+  "webDir": "dist",
   "backgroundColor": "#87ceeb",
   "android": {
     "allowMixedContent": false

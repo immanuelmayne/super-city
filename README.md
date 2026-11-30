@@ -1,50 +1,61 @@
 # Super City
 
-A 3D city, island and adventure game that runs in the browser. Build a house on your home
+A 3D city, island and adventure game for the web, Android and iOS. Build a house on your home
 island, chop trees, visit the city, get any job, drive, sail and fly.
 
 ## Play
-- **Online:** https://immanuelmayne.github.io/super-city/ (once GitHub Pages is turned on).
+- **Online:** https://immanuelmayne.github.io/super-city/
   On a phone, open it and choose "Add to Home Screen" / "Install app" to get an app icon
   that works offline.
-- **On this computer:** double-click `index.html` (three.js is bundled, so no internet is
-  needed), or serve the folder with `npm run serve` and open http://localhost:8080
+- **Android (test build):** open the latest run of the **Android** workflow under the repo's
+  Actions tab, download `super-city-apk`, unzip it and install the `.apk` on your phone.
 
-Progress is saved in the browser's local storage.
+Progress is saved on the device.
 
-## Files
-- `index.html` - the whole game (one file, no build step)
-- `three.min.js` - 3D library (three.js r128), bundled for offline play
-- `manifest.webmanifest`, `sw.js`, `icons/` - installable web app and offline support
-- `capacitor.config.json`, `package.json` - Android app wrapper (Capacitor)
-- `store/` - Google Play listing text and privacy policy
+## How it is built
+- `index.html` - the whole game (HTML, CSS and one JavaScript module)
+- `public/` - files copied as-is: web app manifest, service worker (offline play), icons
+- [Vite](https://vite.dev) bundles the game and three.js into `dist/`
+- [Capacitor](https://capacitorjs.com) wraps `dist/` into the native apps in `android/` and `ios/`
+- `store/` - Play Store listing text and privacy policy
 
-## Android app (Google Play)
-Building and uploading need Android Studio and your own Google Play developer account.
+Every push to `main` runs three GitHub Actions workflows:
 
-1. Install Node.js (LTS) and Android Studio.
-2. In `capacitor.config.json`, change `com.YOURNAME.supercity` to a unique id you own
-   (for example `com.immanuel.supercity`). It can never change after you publish.
-3. Create and open the Android project:
-   ```
-   npm install
-   npm run android:add
-   npm run android:open
-   ```
-   `android:add` and `android:sync` copy the game into `www/` first (that folder is
-   generated, so it is not committed).
-4. In Android Studio: set the launcher icon (right-click `app/res` > New > Image Asset,
-   use `icons/icon-512.png`), and set `versionCode` / `versionName` in
-   `android/app/build.gradle`.
-5. Publish `store/PRIVACY_POLICY.md` as a public web page (GitHub Pages works). Fill in the
-   date and contact first.
-6. Build > Generate Signed Bundle / APK > Android App Bundle. Create a keystore and keep it
-   and its passwords safe and out of git (losing them means you cannot update the app).
-7. In Play Console (one-time $25 fee): create the app, fill the listing from
-   `store/STORE_LISTING.md`, complete app content (privacy URL, no ads, content rating,
-   data safety = no data collected), run the required closed test (new personal accounts:
-   12+ testers for 14 days; check Play Console for the current rule), then upload the `.aab`
-   to Production.
+| Workflow | Output |
+|---|---|
+| Web | Publishes the game to GitHub Pages |
+| Android | Debug `.apk` you can install, plus a signed Play Store `.aab` once the signing secrets exist |
+| iOS | Unsigned iOS simulator build (proves the app compiles; needs no Mac) |
 
-**Updating later:** change `index.html`, bump `versionCode`, run `npm run android:sync`,
-build a new signed bundle and upload it as a new release.
+## Work on it locally
+Needs Node.js 22 or newer.
+```
+npm install
+npm run dev        # live-reloading dev server
+npm run build      # production build into dist/
+npm run sync       # build and copy it into android/ and ios/
+```
+`npm run android` opens Android Studio; `npm run ios` opens Xcode (Mac only).
+
+## Google Play release
+1. Create an upload keystore once (Android Studio: Build > Generate Signed Bundle > Create new,
+   or `keytool -genkey -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`).
+   Keep the file and its passwords safe and **never commit them**; losing them blocks updates.
+2. In GitHub: repo Settings > Secrets and variables > Actions, add:
+   - `ANDROID_KEYSTORE_BASE64` - the keystore file base64-encoded
+     (PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("upload.jks"))`)
+   - `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`
+3. The next Android run uploads `super-city-play-bundle` (the signed `.aab`). The version code
+   is the workflow run number, so each build can be uploaded as a new release.
+4. In Play Console (one-time $25 fee): create the app, fill the listing from
+   `store/STORE_LISTING.md`, link the privacy policy (fill in the date and contact in
+   `store/PRIVACY_POLICY.md` first; it needs a public URL), complete content rating and data
+   safety (no data collected), run the required closed test, then upload the `.aab`.
+
+## Apple App Store
+Building for real iPhones, TestFlight and the App Store needs an Apple Developer account
+($99/year). Until then the iOS workflow only produces a simulator build. With an account, the
+iOS workflow can be extended to sign the app and upload it to TestFlight from the cloud, so a
+Mac is still not required.
+
+The app id on both stores is `io.github.immanuelmayne.supercity`; it cannot change after publishing.

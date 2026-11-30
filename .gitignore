@@ -1,6 +1,6 @@
 # Dependencies and build output
 node_modules/
-www/
+dist/
 *.log
 
 # Android build output and signing secrets (never commit keystores)
