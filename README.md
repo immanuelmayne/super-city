@@ -28,7 +28,7 @@ Every push to `main` runs three GitHub Actions workflows:
 | iOS | Unsigned iOS simulator build (proves the app compiles; needs no Mac) |
 
 ## Work on it locally
-Needs Node.js 22 or newer.
+Needs Node.js 24 or newer.
 ```
 npm install
 npm run dev        # live-reloading dev server
