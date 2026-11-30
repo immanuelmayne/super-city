@@ -1,0 +1,9 @@
+{
+  "appId": "com.YOURNAME.supercity",
+  "appName": "Super City",
+  "webDir": "www",
+  "backgroundColor": "#87ceeb",
+  "android": {
+    "allowMixedContent": false
+  }
+}

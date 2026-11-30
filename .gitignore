@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+www/
+*.log
+
+# Android build output and signing secrets (never commit keystores)
+*.apk
+*.aab
+*.keystore
+*.jks
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/key.properties
+
+# Editor, OS and tool files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/
+
+# Secrets
+.env
+.env.*
