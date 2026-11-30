@@ -13,6 +13,9 @@ html,body{height:100%;margin:0;overflow:hidden;background:#87ceeb;font:14px syst
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 button{border:1px solid var(--bd);background:var(--pn);color:var(--fg);border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;padding:0}
 #bar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;display:flex;gap:6px}
+#act{position:fixed;right:10px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:160px;display:flex;flex-direction:row-reverse;flex-wrap:wrap-reverse;align-items:center;gap:8px}
+#act button{width:44px;height:44px;font-size:20px}#act #bT{width:54px;height:54px;font-size:24px;border-width:2px}
+#drv,#boat,#fly,#fl,#slp{display:none}
 #pn{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));right:10px;width:224px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;display:none}
 .r{display:flex;gap:5px;align-items:center;margin:6px 0;flex-wrap:wrap}
 .s{width:26px;height:26px;font-size:13px}
@@ -22,24 +25,17 @@ button{border:1px solid var(--bd);background:var(--pn);color:var(--fg);border-ra
 #js{position:fixed;left:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:100px;height:100px;border-radius:50%;background:var(--pn);border:1px solid var(--bd);touch-action:none}
 #kn{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#3498db}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
-#drv{position:fixed;right:58px;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:none}
-#boat,#fly{position:fixed;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:none}
-#boat{right:10px}#fly{right:58px}
-#fl{position:fixed;left:68px;bottom:calc(136px + env(safe-area-inset-bottom,0px));display:none}
-#stg{position:fixed;left:20px;bottom:calc(136px + env(safe-area-inset-bottom,0px))}
-#job{position:fixed;right:106px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-#say{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-#sayb{position:fixed;left:10px;right:10px;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:none;gap:6px;z-index:5}
+#sayb{position:fixed;left:10px;right:10px;bottom:calc(140px + env(safe-area-inset-bottom,0px));display:none;gap:6px;z-index:5}
 #sayb.on{display:flex}
 #sayb input{flex:1;min-width:0;padding:8px 14px;border-radius:19px;border:1px solid var(--bd);background:var(--pn);color:var(--fg);font-size:16px}
-#slp{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none}
-#bars{position:fixed;left:10px;top:calc(12px + env(safe-area-inset-top,0px));display:grid;gap:5px;font-size:15px}.br{display:flex;align-items:center;gap:5px}.br i{display:block;width:86px;height:9px;border-radius:5px;background:var(--pn);border:1px solid var(--bd);overflow:hidden}.br b{display:block;height:100%;width:100%}
-#hud{position:fixed;right:10px;bottom:calc(24px + env(safe-area-inset-bottom,0px));white-space:nowrap;background:var(--pn);border:1px solid var(--bd);border-radius:19px;padding:0 12px;height:38px;line-height:38px;font-size:14px}
+#bars{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top,0px));display:grid;gap:4px;font-size:13px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:7px 10px;box-sizing:border-box;max-width:130px}.br{display:flex;align-items:center;gap:6px}.br i{display:block;width:80px;height:8px;border-radius:4px;background:#0002;overflow:hidden}.br b{display:block;height:100%;width:100%}
+#hud{font-size:13px;line-height:1.5;padding-top:4px;margin-top:2px;border-top:1px solid var(--bd)}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="bar"><button id="bC">🎨</button><button id="bB">🏠</button><button id="bT">🏙</button><button id="bM">🛒</button><button id="bI">ⓘ</button></div>
-<div id="bars"><div class="br">🍖<i><b id="fb" style="background:#e67e22"></b></i></div><div class="br">💧<i><b id="wb" style="background:#3498db"></b></i></div><div class="br">❤️<i><b id="hb" style="background:#e74c3c"></b></i></div><div class="br"><span id="clk"></span></div></div><div id="hud">🪵 0</div><div id="pn"></div><div id="toast"></div>
-<div id="js"><div id="kn"></div></div><div id="sayb"><input id="sin" maxlength="60" placeholder="Say something…"><button id="sgo">➤</button></div><button id="fl">🔦</button><button id="boat">⛵</button><button id="fly">✈️</button><button id="stg">⚙️</button><button id="job">💼</button><button id="drv">🚗</button><button id="say">💬</button><button id="slp">🛌</button><div id="fade"></div>
+<div id="bar"><button id="bC" title="Style">🎨</button><button id="bB" title="Build">🏠</button><button id="bM" title="Shop">🛒</button><button id="job" title="Jobs">💼</button><button id="stg" title="Settings">⚙️</button></div>
+<div id="bars"><div class="br">🍖<i><b id="fb" style="background:#e67e22"></b></i></div><div class="br">💧<i><b id="wb" style="background:#3498db"></b></i></div><div class="br">❤️<i><b id="hb" style="background:#e74c3c"></b></i></div><div class="br"><span id="clk"></span></div><div id="hud">🪵 0</div></div><div id="pn"></div><div id="toast"></div>
+<div id="js"><div id="kn"></div></div><div id="sayb"><input id="sin" maxlength="60" placeholder="Say something…"><button id="sgo">➤</button></div>
+<div id="act"><button id="bT" title="Travel">🏙</button><button id="say" title="Say">💬</button><button id="drv" title="Drive">🚗</button><button id="boat" title="Sail">⛵</button><button id="fly" title="Fly">✈️</button><button id="slp" title="Sleep">🛌</button><button id="fl" title="Flashlight">🔦</button></div><div id="fade"></div>
 <script type="module">
 import * as THREE from 'three';
 const $=i=>document.getElementById(i),rnd=Math.random,pick=a=>a[rnd()*a.length|0];
@@ -103,7 +99,13 @@ FAR.forEach(f=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(f.r,f.r,2,32),
  for(let i=0;i<16;i++){const a=rnd()*6.28,r=4+rnd()*(f.r-7),x=f.x+Math.cos(a)*r,z=f.z+Math.sin(a)*r;if(f.k=='rock')home.add(box(1+rnd()*2,1+rnd()*2.5,1+rnd()*2,'#777777',x,.8,z));else tree(home,x,z,.8+rnd()*.5)}
  if(f.k=='rock')home.add(box(3,16,3,'#ffffff',f.x,8,f.z),box(3.2,3,3.2,'#cc2222',f.x,6,f.z),box(3.4,2,3.4,'#ffee88',f.x,17,f.z),box(4,.6,4,'#cc2222',f.x,18.3,f.z));
  else home.add(box(.3,18,.3,'#555555',f.x+3,9,f.z),box(3,2,.2,f.fl,f.x+4.5,17,f.z))});
-function addTrees(r0,r1,n){for(let i=0;i<n;i++){const a=rnd()*6.28,r=r0+rnd()*(r1-r0),x=Math.cos(a)*r,z=Math.sin(a)*r;if(tiled(x,z)||S.b.some(b=>Math.abs(x-b.x)<7&&Math.abs(z-b.z)<6))continue;tree(home,x,z,.8+rnd()*.5)}}
+const T=[{w:6,f:1,c:8,n:'Cottage'},{w:6,f:2,c:15,n:'House'},{w:6,f:5,c:30,n:'Tower'},{w:9,f:1,c:12,n:'Shop'}],bg=[];
+// Buildings can face 4 ways (b.r = quarter turns). bLoc: world -> building-local, bWld: local -> world, bHalf: footprint half-size [x,z].
+const bRot=b=>(b.r||0)*Math.PI/2;
+function bLoc(b,x,z){const a=bRot(b),c=Math.cos(a),s=Math.sin(a),dx=x-b.x,dz=z-b.z;return[dx*c-dz*s,dx*s+dz*c]}
+function bWld(b,lx,lz){const a=bRot(b),c=Math.cos(a),s=Math.sin(a);return[b.x+lx*c+lz*s,b.z-lx*s+lz*c]}
+function bHalf(b){const w=T[b.t].w/2;return(b.r||0)%2?[3,w]:[w,3]}
+function addTrees(r0,r1,n){for(let i=0;i<n;i++){const a=rnd()*6.28,r=r0+rnd()*(r1-r0),x=Math.cos(a)*r,z=Math.sin(a)*r;if(tiled(x,z)||S.b.some(b=>{const[hx,hz]=bHalf(b);return Math.abs(x-b.x)<hx+4&&Math.abs(z-b.z)<hz+3}))continue;tree(home,x,z,.8+rnd()*.5)}}
 addTrees(5,S.r-2,11+(S.r-14));
 const dock=box(3,.3,6,'#8b5a2b',0,-.6,17.5);home.add(dock);
 function setIsl(){const k=S.r/14;isl.scale.set(k,1,k);sand.scale.set(k,1,k);base.scale.set(k,k,k);base.position.y=-1.6-4.5*k;dock.position.z=S.r+3.5}setIsl();
@@ -111,7 +113,6 @@ const pk=[],GM=new THREE.CylinderGeometry(.35,.35,.08,16).rotateX(Math.PI/2);
 function coin(own,root,par,k,x,y,z){let m;if(k=='c'){m=new THREE.Group();m.add(box(.9,.05,.5,'#3a9d4a'),box(.3,.06,.3,'#8fd19e'))}
  else m=new THREE.Mesh(GM,new THREE.MeshLambertMaterial({color:k=='g'?'#ffd21f':'#cfd4da',emissive:k=='g'?'#553f00':'#333333'}));
  m.position.set(x,y,z);par.add(m);pk.push({m,k,own,root,y})}
-const T=[{w:6,f:1,c:8,n:'Cottage'},{w:6,f:2,c:15,n:'House'},{w:6,f:5,c:30,n:'Tower'},{w:9,f:1,c:12,n:'Shop'}],bg=[];
 function mk(b){const t=T[b.t],g=new THREE.Group(),xs=t.w>6?[-3,3]:[-1.7,1.7],h=t.f*3;
  const W=(...a)=>{const m=box(...a);m.userData.w=1;return m},sg=(t.w-2)/2,cx=1+sg/2;
  g.add(W(t.w,h,.4,b.c,0,h/2,-2.8),W(.4,h,6,b.c,-t.w/2+.2,h/2,0),W(.4,h,6,b.c,t.w/2-.2,h/2,0),W(sg,h,.4,b.c,-cx,h/2,2.8),W(sg,h,.4,b.c,cx,h/2,2.8),W(2,h-2.3,.4,b.c,0,2.3+(h-2.3)/2,2.8));
@@ -123,7 +124,7 @@ function mk(b){const t=T[b.t],g=new THREE.Group(),xs=t.w>6?[-3,3]:[-1.7,1.7],h=t
  if(b.t<2){const rf=new THREE.Mesh(new THREE.ConeGeometry(t.w*.87,2.6,4),M('#a33'));rf.rotation.y=Math.PI/4;rf.position.y=h+1.3;rf.userData.w=1;g.add(rf)}
  else g.add(W(t.w+.4,.4,6.4,'#555',0,h+.2,0),box(.3,2.5,.3,'#999',1.5,h+1.4,1));
  if(b.t==3)g.add(box(t.w,.15,1.6,'#c33',0,3.1,3.8));
- g.position.set(b.x,0,b.z);g.userData.b=b;home.add(g);return g}
+ g.position.set(b.x,0,b.z);g.rotation.y=bRot(b);g.userData.b=b;home.add(g);return g}
 S.b.forEach(b=>bg.push(mk(b)));
 // CITY
 const city=new THREE.Group();sc.add(city);city.visible=false;const bld=[];
@@ -154,7 +155,7 @@ function panel(w){const p=$('pn');if(open==w){shut();return}open=w;p.style.displ
  :`<div class="r">🎨${sw('hc',HC)}</div><div class="r">${[0,1,2,3].map(i=>`<button class="s${S.bt==i?' on':''}" data-a="t${i}">${['🛖','🏠','🏢','🏪'][i]}</button>`).join('')}<button class="s" data-a="dco">🛋️</button><button class="s" data-a="tl">🧱</button><button class="s" data-a="dm">🗑</button><button class="s" data-a="ex">🏝</button><button class="s" data-a="pl">📍</button><button class="s" id="i1">ⓘ</button></div>`}
 $('pn').oninput=e=>{if(e.target.id=='nm'){S.name=e.target.value;save()}};
 $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,w=open;
- if(b.id=='i1')return toast(w=='d'?'Pick furniture, then tap your island or inside a building to place it. Tap an item again to rotate it. 🗑 mode removes items for half back. Prices run from $8 to $150.':w=='g'?'Choose boy or girl. 🔊 turns sound effects on or off, 🎵 turns the music on or off.':w=='j'?'Pick or type any job, tap ⚒ for a task and follow the beacon (taxi drivers need a car; city tasks pay 1.5×). You get a uniform and level up every 5 tasks. Police: if a car runs you over or crashes into you, the driver pays you $150.':w=='n'?'💬 chat, 👋 wave, 🎁 give 1 🪵, 🪵 sell 1 🪵. Friends pay more than the market.':w=='m'?'Sell 🪵 for $6 each; buy 🍖 ($10, +40) and 💧 ($5, +40). Works near a 🏪 shop or the city market stall. At 0 food or water you move at half speed. ⛵ boat $1,000 (sail around the island), ✈️ flight $1,000,000 (one trip).':w=='c'?'Pick colors and a hat to restyle your hero. Everything saves automatically. Tap the accessories to wear them; 🔦 is a flashlight you can switch on and off.':'Chop trees for 🪵. Pick a color and a building (🛖 8, 🏠 15, 🏢 30, 🏪 12 wood), tap 📍, then tap the island as often as you like. 🗑 demolishes for half back. 🏝 grows the island. Sell 🪵 at a 🏪 shop (🛒 in the top bar). 🧱 city tiles (2 🪵) stop trees growing; 🗑 removes them.');
+ if(b.id=='i1')return toast(w=='d'?'Pick furniture, then tap your island or inside a building to place it. Tap an item again to rotate it. 🗑 mode removes items for half back. Prices run from $8 to $150.':w=='g'?'Move: joystick or WASD · Look: drag (up = sky) · Zoom: mouse wheel. Top: 🎨 style · 🏠 build · 🛒 shop · 💼 jobs · ⚙️ settings. Bottom right: 🏙/🏝 travel · 💬 talk, plus 🚗 ⛵ ✈️ 🛌 🔦 when you can use them. Here: boy or girl, 🔊 sound, 🎵 music.':w=='j'?'Pick or type any job, tap ⚒ for a task and follow the beacon (taxi drivers need a car; city tasks pay 1.5×). You get a uniform and level up every 5 tasks.':w=='n'?'💬 chat, 👋 wave, 🎁 give 1 🪵, 🪵 sell 1 🪵. Friends pay more than the market.':w=='m'?'Sell 🪵 for $6 each; buy 🍖 ($10, +40) and 💧 ($5, +40). Works near a 🏪 shop or the city market stall. At 0 food or water you move at half speed. ⛵ boat $1,000 (sail around the island), ✈️ flight $1,000,000 (one trip).':w=='c'?'Pick colors and a hat to restyle your hero. Everything saves automatically. Tap the accessories to wear them; 🔦 is a flashlight you can switch on and off.':'Chop trees for 🪵. Pick a color and a building (🛖 8, 🏠 15, 🏢 30, 🏪 12 wood), tap 📍, then tap the island as often as you like. 🗑 demolishes for half back. 🏝 grows the island. Sell 🪵 at a 🏪 shop (🛒 in the top bar). 🧱 city tiles (2 🪵) stop trees growing; 🗑 removes them.');
  if(d.k){S[d.k]=d.k=='hat'?+d.v:d.v;save();d.k=='hc'||setMe()}
  if(d.ac){const i=S.acc.indexOf(d.ac);if(i<0)S.acc.push(d.ac);else S.acc.splice(i,1);if(d.ac=='fl'&&i<0)S.fon=1;save();setMe();me.visible=!driving}
  if(d.a&&/^t\d$/.test(d.a)){S.bt=+d.a[1];save();toast(T[S.bt].n+' · 🪵 '+T[S.bt].c)}
@@ -186,12 +187,11 @@ $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.da
  if(d.a=='tl'){buildMode=buildMode==3?0:3;hud();shut();return toast(buildMode?'Tap the island to lay city tiles (🪵 2 each). Trees can\u2019t grow on them':'Tile mode off')}
  if(d.a=='dm'){buildMode=2;hud();shut();return toast('Tap a building to demolish it')}
  if(d.a=='ex'){const c=15+(S.r-14)*1.25;if(S.r>=34)return toast('Island is at max size');if(S.wood<c)return toast('Island +4 needs 🪵 '+c);S.wood-=c;const o=S.r;S.r+=4;setIsl();addTrees(o,S.r-2,8);save();hud();toast('Island grew! 🏝')}
- if(d.a=='pl'){if(0)return toast('Need 🪵 10 to build — tap trees to chop them');buildMode=buildMode==1?0:1;hud();shut();return toast(buildMode?'Tap the island to place buildings · 📍 again to stop':'Placing stopped')}
+ if(d.a=='pl'){if(0)return toast('Need 🪵 10 to build — tap trees to chop them');buildMode=buildMode==1?0:1;hud();shut();return toast(buildMode?'Tap the island to place buildings, tap a building to turn it · 📍 again to stop':'Placing stopped')}
  open=null;panel(w)};
 $('bC').onclick=()=>panel('c');
 $('bB').onclick=()=>where=='h'?panel('b'):toast('Go to your home island to build 🏝');
 $('bT').onclick=()=>go(where=='h'?'c':'h');
-$('bI').onclick=()=>toast('Move: joystick or WASD · Look: drag (up = sky) · 💬 say something · 🎨 style · 🏠 build · 🏙/🏝 travel',6000);
 // INPUT
 const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=1);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 let jx=0,jy=0;const J=$('js'),K=$('kn');
@@ -199,7 +199,8 @@ function jm(e){const r=J.getBoundingClientRect(),mx=r.width/2;let dx=e.clientX-r
 J.onpointerdown=e=>{J.setPointerCapture(e.pointerId);jm(e);J.onpointermove=jm};
 J.onpointerup=J.onpointercancel=()=>{J.onpointermove=null;jx=jy=0;K.style.transform=''};
 let yaw=0,pit=.45,dist=10,dr=null;
-cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)};
+cv.onpointerdown=e=>{const sb=$('sayb');if(open||sb.classList.contains('on')){shut();sb.classList.remove('on');$('sin').blur();dr=null;return}// a tap on the world first collapses open menus
+ dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;yaw-=dx*.006;pit=Math.max(-.6,Math.min(1.3,pit+dy*.005))};
 function demo(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);const h=rc.intersectObjects(bg,true)[0],th=rc.intersectObjects(tg)[0];const dh=rc.intersectObjects(dg,true)[0];if(dh&&(!h||dh.distance<h.distance)&&(!th||dh.distance<th.distance))return delDec(dh.object);if(th&&(!h||th.distance<h.distance))return delTile(th.object);if(!h)return;let g=h.object;while(!g.userData.b)g=g.parent;const b=g.userData.b,r=T[b.t].c>>1;
  S.wood+=r;S.b.splice(S.b.indexOf(b),1);home.remove(g);bg.splice(bg.indexOf(g),1);save();hud();toast('Demolished +'+r+' 🪵')}
@@ -212,16 +213,29 @@ function chop(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e
  sfx('fall');t.visible=false;S.wood+=3;if(mis&&mis.k=='wood')mis.n--;save();hud();toast('+3 🪵',1200);setTimeout(()=>{u.hp=3;if(!u.dead)t.visible=true},25000)}
 cv.onwheel=e=>dist=Math.max(5,Math.min(20,dist+e.deltaY*.01));
 const rc=new THREE.Raycaster();
-function place(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);const h=rc.intersectObject(isl)[0];if(!h)return;
+function place(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);
+ const bh=rc.intersectObjects(bg,true)[0];if(bh){let g=bh.object;while(!g.userData.b)g=g.parent;return turnB(g)}// tap a building to turn it
+ const h=rc.intersectObject(isl)[0];if(!h)return;
  let x=Math.round(h.point.x/2)*2,z=Math.round(h.point.z/2)*2;const m=Math.hypot(x,z),L=S.r-5;if(m>L){x=Math.round(x*L/m/2)*2;z=Math.round(z*L/m/2)*2}
  if(!T[S.bt])S.bt=1;const t=T[S.bt];if(S.wood<t.c)return toast('Need 🪵 '+t.c+' for a '+t.n);
- if(S.b.some(o=>Math.abs(x-o.x)<(T[o.t].w+t.w)/2+1&&Math.abs(z-o.z)<7))return toast('Too close to another building');
+ if(S.b.some(o=>{const[hx,hz]=bHalf(o);return Math.abs(x-o.x)<hx+t.w/2+1&&Math.abs(z-o.z)<hz+4}))return toast('Too close to another building');
  if(Math.abs(x)<t.w/2+2.5&&Math.abs(z-9)<5.5)return toast('Keep the spawn spot clear');
  S.wood-=t.c;S.b.push({x,z,t:S.bt,c:S.hc});save();hud();bg.push(mk(S.b[S.b.length-1]));
  trees.forEach(r=>{if(r.userData.g===home&&Math.abs(r.position.x-x)<t.w/2+2&&Math.abs(r.position.z-z)<5){r.visible=false;r.userData.dead=1}});
  if(blocked(me.position.x,me.position.z))for(const[a,c]of[[0,5],[0,-5],[6,0],[-6,0]])if(!blocked(x+a,z+c)){me.position.set(x+a,0,z+c);break}
- sfx('build');toast(t.n+' built!')}
-function blocked(x,z){if(boating)return Math.hypot(x,z)>520||Math.hypot(x,z)<S.r+1.5||FAR.some(f=>Math.hypot(x-f.x,z-f.z)<f.r+1.5);if(where=='h'){if(Math.hypot(x,z)>S.r-1)return FAR.some(f=>Math.hypot(x-f.x,z-f.z)<f.r-1)?0:1;return S.b.some(b=>{const w=T[b.t].w,sg=(w-2)/2,cx=1+sg/2;return[[0,-2.8,w/2,.2],[-w/2+.2,0,.2,3],[w/2-.2,0,.2,3],[-cx,2.8,sg/2,.2],[cx,2.8,sg/2,.2]].some(r=>Math.abs(x-b.x-r[0])<r[2]+.4&&Math.abs(z-b.z-r[1])<r[3]+.4)})}
+ sfx('build');toast(t.n+' built! Tap it to turn it')}
+// Turn a building a quarter turn; furniture inside turns with it.
+function turnB(g){const b=g.userData.b,r0=b.r||0,t=T[b.t],w=t.w/2,old=Object.assign({},b);b.r=(r0+1)%4;const[hx,hz]=bHalf(b),L=S.r-2;
+ const no=m=>{b.r=r0;toast(m)};
+ if(S.b.some(o=>{if(o===b)return 0;const[ox,oz]=bHalf(o);return Math.abs(b.x-o.x)<hx+ox+1&&Math.abs(b.z-o.z)<hz+oz+1}))return no('No room to turn it here');
+ if(Math.abs(b.x)<hx+2.5&&Math.abs(b.z-9)<hz+2.5)return no('Keep the spawn spot clear');
+ if([[1,1],[1,-1],[-1,1],[-1,-1]].some(([a,c])=>Math.hypot(b.x+a*hx,b.z+c*hz)>L))return no('Too close to the shore to turn');
+ g.rotation.y=bRot(b);
+ dg.forEach(q=>{const d=q.userData.dec,[lx,lz]=bLoc(old,d.x,d.z);if(Math.abs(lx)<w&&Math.abs(lz)<3){[d.x,d.z]=bWld(b,lx,lz);d.r=((d.r||0)+1)%4;q.position.set(d.x,d.y,d.z);q.rotation.y=d.r*Math.PI/2}});
+ trees.forEach(r=>{if(r.userData.g===home&&Math.abs(r.position.x-b.x)<hx+2&&Math.abs(r.position.z-b.z)<hz+2){r.visible=false;r.userData.dead=1}});
+ if(blocked(me.position.x,me.position.z)){const[dx,dz]=bWld(b,0,5);me.position.set(dx,0,dz)}
+ save();sfx('ui');toast(t.n+' turned ↻',1200)}
+function blocked(x,z){if(boating)return Math.hypot(x,z)>520||Math.hypot(x,z)<S.r+1.5||FAR.some(f=>Math.hypot(x-f.x,z-f.z)<f.r+1.5);if(where=='h'){if(Math.hypot(x,z)>S.r-1)return FAR.some(f=>Math.hypot(x-f.x,z-f.z)<f.r-1)?0:1;return S.b.some(b=>{const w=T[b.t].w,sg=(w-2)/2,cx=1+sg/2,[lx,lz]=bLoc(b,x,z);return[[0,-2.8,w/2,.2],[-w/2+.2,0,.2,3],[w/2-.2,0,.2,3],[-cx,2.8,sg/2,.2],[cx,2.8,sg/2,.2]].some(r=>Math.abs(lx-r[0])<r[2]+.4&&Math.abs(lz-r[1])<r[3]+.4)})}
  if(Math.abs(x)>66||Math.abs(z)>66)return 1;return bld.some(b=>Math.abs(x-b.x)<b.h&&Math.abs(z-b.z)<b.h)}
 // LOOP
 let vt=0;function vit(dt){S.food=Math.max(0,S.food-dt/18*(sleeping?.3:1));S.water=Math.max(0,S.water-dt/12*(sleeping?.3:1));$('fb').style.width=S.food+'%';$('wb').style.width=S.water+'%';
@@ -237,9 +251,9 @@ function sky(dt){S.tm+=dt/240*(sleeping?12:1);if(S.tm>=1){S.tm-=1;if(sleeping)wa
  sc.background.copy(col);sc.fog.color.copy(col);hemi.intensity=.2+.65*k;sun.intensity=.1+.6*k;sun.position.set(Math.cos(S.tm*6.2832)*40,Math.abs(h)*50+10,20);
  stars.material.opacity=1-k;stars.position.copy(me.position);
  const hr=(6+S.tm*24)%24,tx=(h>0?'\u2600\ufe0f ':'\ud83c\udf19 ')+(hr|0)+':'+('0'+(hr%1*60|0)).slice(-2);const t2=tx+(S.job?' · '+S.job:'')+homeTxt();if(t2!==lastClock){lastClock=t2;$('clk').textContent=t2}}
-function wake(){if(!sleeping)return;sleeping=false;$('fade').style.opacity=0;me.rotation.set(0,0,0);if(bedOf)me.position.set(bedOf.x,0,bedOf.z+1);toast('Good morning!',2000)}
-function startSleep(b){sleeping=true;bedOf=b;$('fade').style.opacity=.55;me.position.set(b.x-1.8,.65,b.z+.2);me.rotation.set(-Math.PI/2,0,0);toast('Zzz\u2026 tap \u23f0 to wake',2500)}
-function slpUI(){let b=null;if(where=='h'&&!sleeping&&!driving){const p=me.position;b=S.b.find(o=>o.t<2&&Math.hypot(p.x-(o.x-1.8),p.z-(o.z-1.3))<3.2)||null}
+function wake(){if(!sleeping)return;sleeping=false;$('fade').style.opacity=0;me.rotation.set(0,0,0,'XYZ');if(bedOf){const[x,z]=bWld(bedOf,0,1);me.position.set(x,0,z)}toast('Good morning!',2000)}
+function startSleep(b){sleeping=true;bedOf=b;$('fade').style.opacity=.55;const[x,z]=bWld(b,-1.8,.2);me.position.set(x,.65,z);me.rotation.set(-Math.PI/2,bRot(b),0,'YXZ');toast('Zzz\u2026 tap \u23f0 to wake',2500)}
+function slpUI(){let b=null;if(where=='h'&&!sleeping&&!driving){const p=me.position;b=S.b.find(o=>{const[x,z]=bWld(o,-1.8,-1.3);return o.t<2&&Math.hypot(p.x-x,p.z-z)<3.2})||null}
  $('slp').style.display=sleeping||b?'block':'none';$('drv').style.display=S.car?'block':'none';$('boat').style.display=(S.boat&&where=='h'&&!driving&&!(flying>0)&&(boating||nearIsl(me.position,9)))?'block':'none';$('fly').style.display=(S.tk>0&&!(flying>0)&&!boating&&!driving)?'block':'none';$('slp').textContent=sleeping?'\u23f0':'\ud83d\udecc';if(b)bedOf=b}
 const NM=['Ava','Ben','Cleo','Dev','Eli','Fay','Gus','Hana','Ivo','Jo'],LINES=['Nice day for chopping wood!','Watch out for the cars!','The market stall sells food and water.','I heard you can sleep in a cottage bed.','Gold coins are worth fifty dollars!','Have you built a tower yet?','Trees grow back, you know.','I love this city.'];
 let talkNpc=null,hit=0,hcd=0;
@@ -410,7 +424,7 @@ function placeDec(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1
  if(th){let g=th.object;while(!g.userData.dec)g=g.parent;const d=g.userData.dec;d.r=(d.r+1)%4;g.rotation.y=d.r*Math.PI/2;save();sfx('ui');return}
  const h=rc.intersectObject(isl)[0];if(!h)return;const x=Math.round(h.point.x*2)/2,z=Math.round(h.point.z*2)/2;if(Math.hypot(x,z)>S.r-1.5)return toast('Too close to the edge');
  const it=DC[S.dt];if(!pay(it.c))return toast('Need $'+it.c+' for a '+it.n);
- const inb=S.b.some(b=>Math.abs(x-b.x)<T[b.t].w/2-.3&&Math.abs(z-b.z)<2.6),d={t:S.dt,x,z,y:(inb||tiled(x,z))?.12:0,r:0};S.dc.push(d);dg.push(mkDec(d));save();hud();sfx('build')}
+ const inb=S.b.some(b=>{const[lx,lz]=bLoc(b,x,z);return Math.abs(lx)<T[b.t].w/2-.3&&Math.abs(lz)<2.6}),d={t:S.dt,x,z,y:(inb||tiled(x,z))?.12:0,r:0};S.dc.push(d);dg.push(mkDec(d));save();hud();sfx('build')}
 function delDec(m){let g=m;while(!g.userData.dec)g=g.parent;const d=g.userData.dec;S.dc.splice(S.dc.indexOf(d),1);dg.splice(dg.indexOf(g),1);home.remove(g);const r=DC[d.t].c>>1;earn(r);save();hud();toast('Removed '+DC[d.t].n+' +$'+r)}
 function accTick(){const sp=me.userData.spot;if(sp)sp.intensity=S.fon?2.6:0;$('fl').style.display=S.acc.includes('fl')?'block':'none';$('fl').style.outline=S.fon?'2px solid #f1c40f':'none'}
 const pedL=[],PM={w:new THREE.MeshBasicMaterial({color:'#ffffff'}),d:new THREE.MeshBasicMaterial({color:'#ff6a00'}),o:new THREE.MeshBasicMaterial({color:'#3a2200'})},PG=new THREE.BoxGeometry(.26,.34,.26);
@@ -433,7 +447,7 @@ function placeTile(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-
  if(S.tl.some(o=>o[0]==c[0]&&o[1]==c[1]))return toast('Already a tile here');if(S.wood<2)return toast('Need 🪵 2 per tile');
  S.wood-=2;S.tl.push(c);mkTile(c);trees.forEach(t=>{if(t.userData.g===home&&Math.abs(t.position.x-c[0]*4)<2.1&&Math.abs(t.position.z-c[1]*4)<2.1){t.visible=false;t.userData.dead=1}});save();hud()}
 function delTile(m){const c=m.userData.tile;home.remove(m);tg.splice(tg.indexOf(m),1);S.tl=S.tl.filter(o=>o!==c);S.wood+=1;
- trees.forEach(t=>{const q=t.userData;if(q.g===home&&q.dead&&Math.abs(t.position.x-c[0]*4)<2.1&&Math.abs(t.position.z-c[1]*4)<2.1&&!S.b.some(b=>Math.abs(t.position.x-b.x)<7&&Math.abs(t.position.z-b.z)<6)){q.dead=0;q.hp=3;setTimeout(()=>{if(!q.dead&&!tiled(t.position.x,t.position.z))t.visible=true},8000)}});
+ trees.forEach(t=>{const q=t.userData;if(q.g===home&&q.dead&&Math.abs(t.position.x-c[0]*4)<2.1&&Math.abs(t.position.z-c[1]*4)<2.1&&!S.b.some(b=>{const[hx,hz]=bHalf(b);return Math.abs(t.position.x-b.x)<hx+4&&Math.abs(t.position.z-b.z)<hz+3})){q.dead=0;q.hp=3;setTimeout(()=>{if(!q.dead&&!tiled(t.position.x,t.position.z))t.visible=true},8000)}});
  save();hud();toast('Tile removed +1 🪵 — trees can grow back here')}
 function mkCarMesh(c){const g=new THREE.Group();g.add(box(1.9,.7,3.8,c,0,.6,0),box(1.5,.65,1.9,'#99ccff',0,1.25,-.2));[[-1,1.2],[1,1.2],[-1,-1.2],[1,-1.2]].forEach(w=>g.add(box(.3,.6,.7,'#222222',w[0],.3,w[1])));return g}
 function toggleCar(){if(!S.car||sleeping||flying>0||boating)return;if(!driving&&S.cd>=100)return toast('Your car is wrecked — repair it at a shop 🔧');
@@ -487,7 +501,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-t0)/1000,.05);
  if(n.down>0){n.down-=dt;g.rotation.x=-Math.PI/2;g.position.y=.3;if(n.down<=0){g.rotation.x=0;g.position.y=0}return}if(n.talk>0){n.talk-=dt;g.rotation.y=Math.atan2(me.position.x-g.position.x,me.position.z-g.position.z);anim(g,0,0);return}if(pedWait(g,n,dt)){anim(g,0,0);return}n.p+=n.dir*n.sp*(n.thief?1.5:1)*dt;if(Math.abs(n.p)>66)n.dir*=-1;n.ax?g.position.set(n.line,0,n.p):g.position.set(n.p,0,n.line);
    g.rotation.y=n.ax?(n.dir>0?0:Math.PI):(n.dir>0?Math.PI/2:-Math.PI/2);anim(g,t/100+n.line,.6)})}
  const p=me.position,cp=Math.cos(pit),dd=ins?Math.min(dist,7):flying>0?16:dist;
- try{const nb=where=='h'?bg.find(g=>{const b=g.userData.b;return Math.abs(p.x-b.x)<T[b.t].w/2&&Math.abs(p.z-b.z)<3})||null:null;
+ try{const nb=where=='h'?bg.find(g=>{const b=g.userData.b,[lx,lz]=bLoc(b,p.x,p.z);return Math.abs(lx)<T[b.t].w/2&&Math.abs(lz)<3})||null:null;
  if(nb!==ins){if(ins&&ins.parent)ghost(ins,false);if(nb)ghost(nb,true);ins=nb}
  vit(dt);sky(dt);slpUI();carsHit(dt);driveHit();boatSync();flyTick(dt);sigTick(dt);redRun(dt);accTick();
  pk.forEach(q=>{if(!q.m.visible||!q.own.parent||!q.root.visible)return;q.m.rotation.y+=dt*3;q.m.position.y=q.y+Math.sin(t/300)*.1;q.m.getWorldPosition(vv);
