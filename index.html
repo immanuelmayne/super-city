@@ -21,6 +21,9 @@ button{border:1px solid var(--bd);background:var(--pn);color:var(--fg);border-ra
 .s{width:26px;height:26px;font-size:13px}
 .s.on{outline:2px solid #3498db}
 #pn input{flex:1;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--fg)}
+#spd{position:fixed;left:50%;top:calc(60px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:none;background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:3px 10px;font-size:13px;white-space:nowrap;pointer-events:none}
+#spd b{font-size:16px}#spd i{display:inline-block;font-style:normal;font-weight:bold;width:22px;height:22px;line-height:18px;text-align:center;border:3px solid #d62d20;border-radius:50%;background:#fff;color:#111;margin-left:4px;box-sizing:border-box;font-size:11px}
+#spd.over{background:#c0392b;color:#fff;border-color:#c0392b}
 #toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:60vw;background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;opacity:0;transition:opacity .3s;pointer-events:none}
 #js{position:fixed;left:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:100px;height:100px;border-radius:50%;background:var(--pn);border:1px solid var(--bd);touch-action:none}
 #kn{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#3498db}
@@ -33,13 +36,13 @@ button{border:1px solid var(--bd);background:var(--pn);color:var(--fg);border-ra
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="bar"><button id="bC" title="Style">🎨</button><button id="bB" title="Build">🏠</button><button id="bM" title="Shop">🛒</button><button id="job" title="Jobs">💼</button><button id="stg" title="Settings">⚙️</button></div>
-<div id="bars"><div class="br">🍖<i><b id="fb" style="background:#e67e22"></b></i></div><div class="br">💧<i><b id="wb" style="background:#3498db"></b></i></div><div class="br">❤️<i><b id="hb" style="background:#e74c3c"></b></i></div><div class="br"><span id="clk"></span></div><div id="hud">🪵 0</div></div><div id="pn"></div><div id="toast"></div>
+<div id="bars"><div class="br">🍖<i><b id="fb" style="background:#e67e22"></b></i></div><div class="br">💧<i><b id="wb" style="background:#3498db"></b></i></div><div class="br">❤️<i><b id="hb" style="background:#e74c3c"></b></i></div><div class="br"><span id="clk"></span></div><div id="hud">🪵 0</div></div><div id="pn"></div><div id="toast"></div><div id="spd"></div>
 <div id="js"><div id="kn"></div></div><div id="sayb"><input id="sin" maxlength="60" placeholder="Say something…"><button id="sgo">➤</button></div>
 <div id="act"><button id="bT" title="Travel">🏙</button><button id="say" title="Say">💬</button><button id="drv" title="Drive">🚗</button><button id="boat" title="Sail">⛵</button><button id="fly" title="Fly">✈️</button><button id="slp" title="Sleep">🛌</button><button id="fl" title="Flashlight">🔦</button></div><div id="fade"></div>
 <script type="module">
 import * as THREE from 'three';
 const $=i=>document.getElementById(i),rnd=Math.random,pick=a=>a[rnd()*a.length|0];
-const S={name:'Hero',skin:'#f1c27d',shirt:'#e74c3c',pants:'#2c3e50',hat:1,hc:'#e67e22',house:null,fl:1,wood:0,b:[],r:14,bt:1,gold:0,silver:0,cash:0,food:100,water:100,tm:.2,hp:100,job:null,js:{},car:0,cc:'#e74c3c',cd:0,tl:[],g:'boy',boat:0,tk:0,snd:1,mus:1,dc:[],dt:0,acc:[],fon:0,fm:[]};
+const S={name:'Hero',skin:'#f1c27d',shirt:'#e74c3c',pants:'#2c3e50',hat:1,hc:'#e67e22',house:null,fl:1,wood:0,b:[],r:14,bt:1,gold:0,silver:0,cash:0,food:100,water:100,tm:.2,hp:100,job:null,js:{},car:0,cc:'#e74c3c',cd:0,tl:[],g:'boy',boat:0,tk:0,snd:1,mus:1,dc:[],dt:0,acc:[],fon:0,fm:[],fz:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('supercity')||'{}'))}catch(e){}
 if(S.house){S.b.push({x:S.house[0],z:S.house[1],t:S.fl>1?1:0,c:S.hc});S.house=null}
 const save=()=>{try{localStorage.setItem('supercity',JSON.stringify(S))}catch(e){}};
@@ -99,6 +102,16 @@ FAR.forEach(f=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(f.r,f.r,2,32),
  for(let i=0;i<16;i++){const a=rnd()*6.28,r=4+rnd()*(f.r-7),x=f.x+Math.cos(a)*r,z=f.z+Math.sin(a)*r;if(f.k=='rock')home.add(box(1+rnd()*2,1+rnd()*2.5,1+rnd()*2,'#777777',x,.8,z));else tree(home,x,z,.8+rnd()*.5)}
  if(f.k=='rock')home.add(box(3,16,3,'#ffffff',f.x,8,f.z),box(3.2,3,3.2,'#cc2222',f.x,6,f.z),box(3.4,2,3.4,'#ffee88',f.x,17,f.z),box(4,.6,4,'#cc2222',f.x,18.3,f.z));
  else home.add(box(.3,18,.3,'#555555',f.x+3,9,f.z),box(3,2,.2,f.fl,f.x+4.5,17,f.z))});
+// ISLANDERS: a few people live on each outer island; they wander around and you can talk to them.
+const isp=[],ILN={'Palm Isle':'Welcome to Palm Isle! Try the coconuts.','Rock Isle':'The lighthouse keeps the boats safe at night.','Snow Isle':'Brrr! It is always cold up here.','Green Isle':'Green Isle has the prettiest flowers.'};
+FAR.forEach(f=>{for(let i=0;i<3;i++){const g=makeChar({skin:pick(SK),shirt:pick(CL),pants:pick(CL),hat:rnd()*5|0,g:rnd()<.5?'girl':'boy'}),a=rnd()*6.28,r=3+rnd()*(f.r-6);
+ g.position.set(f.x+Math.cos(a)*r,0,f.z+Math.sin(a)*r);g.userData.n={isl:f,tx:g.position.x,tz:g.position.z,w:rnd()*3,line:ILN[f.n]};home.add(g);isp.push(g)}});
+function islTick(dt,t){for(const g of isp){const n=g.userData.n,f=n.isl;if(Math.abs(f.x-me.position.x)>200||Math.abs(f.z-me.position.z)>200)continue;
+ if(n.talk>0){n.talk-=dt;g.rotation.y=Math.atan2(me.position.x-g.position.x,me.position.z-g.position.z);anim(g,0,0);continue}
+ if(n.w>0){n.w-=dt;anim(g,0,0);continue}
+ const dx=n.tx-g.position.x,dz=n.tz-g.position.z,d=Math.hypot(dx,dz);
+ if(d<.3){const a=rnd()*6.28,r=3+rnd()*(f.r-6);n.tx=f.x+Math.cos(a)*r;n.tz=f.z+Math.sin(a)*r;n.w=1+rnd()*4;continue}
+ const s=Math.min(d,1.6*dt);g.position.x+=dx/d*s;g.position.z+=dz/d*s;g.rotation.y=Math.atan2(dx,dz);anim(g,t/110+f.x,.6)}}
 const T=[{w:6,f:1,c:8,n:'Cottage'},{w:6,f:2,c:15,n:'House'},{w:6,f:5,c:30,n:'Tower'},{w:9,f:1,c:12,n:'Shop'}],bg=[];
 // Buildings can face 4 ways (b.r = quarter turns). bLoc: world -> building-local, bWld: local -> world, bHalf: footprint half-size [x,z].
 const bRot=b=>(b.r||0)*Math.PI/2;
@@ -138,6 +151,12 @@ function tower(x,z,w,h,c){const t=new THREE.CanvasTexture(wc);t.wrapS=t.wrapT=TH
  if(cx==14&&cz==14){city.add(box(20,.2,20,'#4caf50',cx,.1,cz));for(let i=0;i<7;i++)tree(city,cx+rnd()*16-8,cz+rnd()*16-8,.9);return}
  city.add(box(20,.15,20,'#b8b8b0',cx,.075,cz));
  [[-5,-5],[5,-5],[-5,5],[5,5]].forEach(p=>{if(rnd()<.85)tower(cx+p[0],cz+p[1],7+rnd()*2,6+rnd()*rnd()*60+rnd()*14,new THREE.Color().setHSL(rnd(),.25,.62))})}));
+{// 40 km/h speed-limit signs along the main roads
+ const sc2=document.createElement('canvas');sc2.width=sc2.height=64;const x=sc2.getContext('2d');x.fillStyle='#d62d20';x.beginPath();x.arc(32,32,31,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(32,32,23,0,7);x.fill();
+ x.fillStyle='#111';x.font='bold 26px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('40',32,34);
+ const mat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc2),side:THREE.DoubleSide,transparent:true});
+ const sign=(px,pz,ry)=>{city.add(box(.15,2.3,.15,'#888888',px,1.15,pz));const m=new THREE.Mesh(new THREE.CircleGeometry(.6,24),mat);m.position.set(px,2.6,pz);m.rotation.y=ry;city.add(m)};
+ [-42,-14,14,42].forEach((c,i)=>{const s=i%2?4.6:-4.6;sign(c,s,Math.PI/2);sign(s,c,0)})}
 const cars=[];for(let i=0;i<14;i++){const c=new THREE.Group();c.add(box(3,.8,1.5,rnd()*0xffffff|0,0,.6,0),box(1.5,.6,1.3,'#9cf',-.2,1.2,0));
  c.userData={ax:i%2,line:(Math.floor(rnd()*5)-2)*28,dir:rnd()<.5?1:-1,p:rnd()*130-65,sp:6+rnd()*5};c.rotation.y=i%2?Math.PI/2:0;city.add(c);cars.push(c)}
 const npcs=[];for(let i=0;i<14;i++){const g=makeChar({skin:pick(SK),shirt:pick(CL),pants:pick(CL),hat:rnd()*5|0,g:rnd()<.5?'girl':'boy'});
@@ -151,11 +170,11 @@ let tt,open=null;function toast(t,ms=3500){const e=$('toast');e.textContent=t;e.
 function shut(){open=null;$('pn').style.display='none'}
 const sw=(k,a)=>a.map(v=>`<button class="s${S[k]==v?' on':''}" data-k="${k}" data-v="${v}" style="${k=='hat'?'':'background:'+v}">${k=='hat'?['∅','🧢','🎩','👑','💇'][v]:''}</button>`).join('');
 function panel(w){const p=$('pn');if(open==w){shut();return}open=w;p.style.display='block';
- p.innerHTML=w=='d'?`<div class="r">${DC.map((x,i)=>`<button class="s${S.dt==i?' on':''}" data-di="${i}">${x.e}</button>`).join('')}<button class="s" id="i1">ⓘ</button></div>`:w=='g'?`<div class="r">⚙️ <button class="s${S.g=='boy'?' on':''}" style="width:auto;padding:0 10px;border-radius:14px" data-a="gb">👦 Boy</button><button class="s${S.g=='girl'?' on':''}" style="width:auto;padding:0 10px;border-radius:14px" data-a="gg">👧 Girl</button><button class="s" id="i1">ⓘ</button></div><div class="r"><button class="s${S.snd?' on':''}" data-a="sn">🔊</button><button class="s${S.mus?' on':''}" data-a="mu">🎵</button></div>`:w=='j'?`<div class="r">💼 ${S.job||'No job'}${S.job?' Lv'+jl():''}</div><div class="r"><input id="jin" maxlength="20" placeholder="Any job…"><button class="s" data-a="jset">✔</button></div><div class="r">${['🍳 Chef','🚓 Police','🚒 Firefighter','🩺 Doctor','🚑 Ambulance','🚕 Taxi driver','🎨 Artist','🪵 Lumberjack'].map(j=>`<button class="s" data-j="${j.slice(3)}">${j.slice(0,2)}</button>`).join('')}</div><div class="r"><button class="s" data-a="jw">⚒</button><button class="s" data-a="jq">🚪</button><button class="s" id="i1">ⓘ</button></div>`:w=='n'?`<div class="r">🧑 ${talkNpc.userData.n.name} ❤${talkNpc.userData.n.fr|0}</div><div class="r"><button class="s" data-a="nc">💬</button><button class="s" data-a="nw">👋</button><button class="s" data-a="ng">🎁</button><button class="s" data-a="nt">🪵</button><button class="s" id="i1">ⓘ</button></div>`:w=='m'?`<div class="r"><button class="s" data-a="bf">🍖</button>$10 <button class="s" data-a="bw">💧</button>$5 <button class="s" data-a="bc">🚗</button>${S.car?'✓':'$200'} <button class="s" data-a="rp">🔧</button>$50 <button class="s" id="i1">ⓘ</button></div><div class="r"><button class="s" data-a="s1">🪵</button>+1 <button class="s" data-a="sa">💰</button>all</div><div class="r"><button class="s" data-a="bt">⛵</button>${S.boat?'✓':'$1,000'} <button class="s" data-a="bp">✈️</button>$1,000,000${S.tk?' ×'+S.tk:''}</div>`:w=='c'?`<div class="r"><input id="nm" value="${S.name.replace(/"/g,'')}" maxlength="14"><button class="s" id="i1">ⓘ</button></div><div class="r">🧑${sw('skin',SK)}</div><div class="r">👕${sw('shirt',CL)}</div><div class="r">👖${sw('pants',CL)}</div><div class="r">🎩${sw('hat',[0,1,2,3,4])}</div><div class="r">${ACC.map(a=>`<button class="s${S.acc.includes(a[0])?' on':''}" data-ac="${a[0]}">${a[1]}</button>`).join('')}</div>`
+ p.innerHTML=w=='d'?`<div class="r">${DC.map((x,i)=>`<button class="s${S.dt==i?' on':''}" data-di="${i}">${x.e}</button>`).join('')}<button class="s" id="i1">ⓘ</button></div>`:w=='g'?`<div class="r">⚙️ <button class="s${S.g=='boy'?' on':''}" style="width:auto;padding:0 10px;border-radius:14px" data-a="gb">👦 Boy</button><button class="s${S.g=='girl'?' on':''}" style="width:auto;padding:0 10px;border-radius:14px" data-a="gg">👧 Girl</button><button class="s" id="i1">ⓘ</button></div><div class="r"><button class="s${S.snd?' on':''}" data-a="sn">🔊</button><button class="s${S.mus?' on':''}" data-a="mu">🎵</button></div>`:w=='j'?`<div class="r">💼 ${S.job||'No job'}${S.job?' Lv'+jl():''}</div><div class="r"><input id="jin" maxlength="20" placeholder="Any job…"><button class="s" data-a="jset">✔</button></div><div class="r">${['🍳 Chef','🚓 Police','🚒 Firefighter','🩺 Doctor','🚑 Ambulance','🚕 Taxi driver','🎨 Artist','🪵 Lumberjack'].map(j=>`<button class="s" data-j="${j.slice(3)}">${j.slice(0,2)}</button>`).join('')}</div><div class="r"><button class="s" data-a="jw">⚒</button><button class="s" data-a="jq">🚪</button><button class="s" id="i1">ⓘ</button></div>`:w=='n'?`<div class="r">🧑 ${talkNpc.userData.n.name} ❤${talkNpc.userData.n.fr|0}</div><div class="r"><button class="s" data-a="nc">💬</button><button class="s" data-a="nw">👋</button><button class="s" data-a="ng">🎁</button><button class="s" data-a="nt">🪵</button><button class="s" id="i1">ⓘ</button></div>`:w=='m'?`<div class="r"><button class="s" data-a="bf">🍖</button>$10 <button class="s" data-a="bw">💧</button>$5 <button class="s" data-a="bz">🧪</button>$30<button class="s" data-a="bc">🚗</button>${S.car?'✓':'$200'} <button class="s" data-a="rp">🔧</button>$50 <button class="s" id="i1">ⓘ</button></div><div class="r"><button class="s" data-a="s1">🪵</button>+1 <button class="s" data-a="sa">💰</button>all</div><div class="r"><button class="s" data-a="bt">⛵</button>${S.boat?'✓':'$1,000'} <button class="s" data-a="bp">✈️</button>$1,000,000${S.tk?' ×'+S.tk:''}</div>`:w=='c'?`<div class="r"><input id="nm" value="${S.name.replace(/"/g,'')}" maxlength="14"><button class="s" id="i1">ⓘ</button></div><div class="r">🧑${sw('skin',SK)}</div><div class="r">👕${sw('shirt',CL)}</div><div class="r">👖${sw('pants',CL)}</div><div class="r">🎩${sw('hat',[0,1,2,3,4])}</div><div class="r">${ACC.map(a=>`<button class="s${S.acc.includes(a[0])?' on':''}" data-ac="${a[0]}">${a[1]}</button>`).join('')}</div>`
  :`<div class="r">🎨${sw('hc',HC)}</div><div class="r">${[0,1,2,3].map(i=>`<button class="s${S.bt==i?' on':''}" data-a="t${i}">${['🛖','🏠','🏢','🏪'][i]}</button>`).join('')}<button class="s" data-a="dco">🛋️</button><button class="s" data-a="tl">🧱</button><button class="s" data-a="fm">🌱</button><button class="s" data-a="dm">🗑</button><button class="s" data-a="ex">🏝</button><button class="s" data-a="pl">📍</button><button class="s" id="i1">ⓘ</button></div>`}
 $('pn').oninput=e=>{if(e.target.id=='nm'){S.name=e.target.value;save()}};
 $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,w=open;
- if(b.id=='i1')return toast(w=='d'?'Pick furniture, then tap your island or inside a building to place it. Tap an item again to rotate it. 🗑 mode removes items for half back. Prices run from $8 to $150.':w=='g'?'Move: joystick or WASD · Look: drag (up = sky) · Zoom: mouse wheel. Top: 🎨 style · 🏠 build · 🛒 shop · 💼 jobs · ⚙️ settings. Bottom right: 🏙/🏝 travel · 💬 talk, plus 🚗 ⛵ ✈️ 🛌 🔦 when you can use them. Here: boy or girl, 🔊 sound, 🎵 music.':w=='j'?'Pick or type any job, tap ⚒ for a task and follow the beacon (taxi drivers need a car; city tasks pay 1.5×). You get a uniform and level up every 5 tasks.':w=='n'?'💬 chat, 👋 wave, 🎁 give 1 🪵, 🪵 sell 1 🪵. Friends pay more than the market.':w=='m'?'Sell 🪵 for $6 each; buy 🍖 ($10, +40) and 💧 ($5, +40). Works near a 🏪 shop or the city market stall. At 0 food or water you move at half speed. ⛵ boat $1,000 (sail around the island), ✈️ flight $1,000,000 (one trip).':w=='c'?'Pick colors and a hat to restyle your hero. Everything saves automatically. Tap the accessories to wear them; 🔦 is a flashlight you can switch on and off.':'Chop trees for 🪵. Pick a color and a building (🛖 8, 🏠 15, 🏢 30, 🏪 12 wood), tap 📍, then tap the island as often as you like. 🗑 demolishes for half back. 🏝 grows the island. Sell 🪵 at a 🏪 shop (🛒 in the top bar). 🧱 city tiles (2 🪵) stop trees growing; 🗑 removes them. 🌱 plants a free farm plot: crops ripen in 90 seconds (even while you are away), then tap them anytime for free 🍖 food. They replant themselves.');
+ if(b.id=='i1')return toast(w=='d'?'Pick furniture, then tap your island or inside a building to place it. Tap an item again to rotate it. 🗑 mode removes items for half back. Prices run from $8 to $150.':w=='g'?'Move: joystick or WASD · Look: drag (up = sky) · Zoom: mouse wheel. Top: 🎨 style · 🏠 build · 🛒 shop · 💼 jobs · ⚙️ settings. Bottom right: 🏙/🏝 travel · 💬 talk, plus 🚗 ⛵ ✈️ 🛌 🔦 when you can use them. City speed limit is 40 km/h: keyboard drivers cruise at the limit (hold Shift to go faster), speeding costs $25. Police, ambulance crews and doctors are never fined. Here: boy or girl, 🔊 sound, 🎵 music.':w=='j'?'Pick or type any job, tap ⚒ for a task and follow the beacon (taxi drivers need a car; city tasks pay 1.5×). You get a uniform and level up every 5 tasks.':w=='n'?'💬 chat, 👋 wave, 🎁 give 1 🪵, 🪵 sell 1 🪵. Friends pay more than the market.':w=='m'?'Sell 🪵 for $6 each; buy 🍖 ($10, +40), 💧 ($5, +40) and 🧪 fertilizer ($30, makes your farm grow for 7 days). Works near a 🏪 shop or the city market stall. At 0 food or water you move at half speed. ⛵ boat $1,000 (sail around the island), ✈️ flight $1,000,000 (one trip).':w=='c'?'Pick colors and a hat to restyle your hero. Everything saves automatically. Tap the accessories to wear them; 🔦 is a flashlight you can switch on and off.':'Chop trees for 🪵. Pick a color and a building (🛖 8, 🏠 15, 🏢 30, 🏪 12 wood), tap 📍, then tap the island as often as you like. 🗑 demolishes for half back. 🏝 grows the island. Sell 🪵 at a 🏪 shop (🛒 in the top bar). 🧱 city tiles (2 🪵) stop trees growing; 🗑 removes them. 🌱 plants a free farm plot. Crops only grow while fertilized (🧪 $30 at a shop, lasts 7 days); then they ripen in 90 seconds. Tap ripe crops for 🍖 food. They replant themselves.');
  if(d.k){S[d.k]=d.k=='hat'?+d.v:d.v;save();d.k=='hc'||setMe()}
  if(d.ac){const i=S.acc.indexOf(d.ac);if(i<0)S.acc.push(d.ac);else S.acc.splice(i,1);if(d.ac=='fl'&&i<0)S.fon=1;save();setMe();me.visible=!driving}
  if(d.a&&/^t\d$/.test(d.a)){S.bt=+d.a[1];save();toast(T[S.bt].n+' · 🪵 '+T[S.bt].c)}
@@ -168,7 +187,7 @@ $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.da
  setMe();me.visible=!driving;save();hud();open=null;panel('j');return}
  if(w=='n'){const u=talkNpc.userData.n;u.talk=8;
  if(me.position.distanceTo(talkNpc.position)>8)return toast('Too far away');
- if(d.a=='nc'){u.fr=Math.min(10,u.fr+1);toast(u.name+': “'+pick(LINES)+'”',4000)}
+ if(d.a=='nc'){u.fr=Math.min(10,u.fr+1);toast(u.name+': “'+(u.line&&rnd()<.5?u.line:pick(LINES))+'”',4000)}
  if(d.a=='nw'){u.fr=Math.min(10,u.fr+.5);toast(u.name+' waves back 👋',2000)}
  if(d.a=='ng'){if(!S.wood)return toast('No 🪵 to give');S.wood--;u.fr=Math.min(10,u.fr+2);toast(u.name+': “Thank you!”');if(u.fr>=5&&!u.gifted){u.gifted=1;earn(10);toast(u.name+' gave you $10 for being so kind',4000)}}
  if(d.a=='nt'){if(!S.wood)return toast('No 🪵 to sell');const pr=6+Math.min(u.fr|0,6);S.wood--;earn(pr);toast('Sold 1 🪵 to '+u.name+' for $'+pr)}
@@ -176,6 +195,7 @@ $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.da
  if(w=='m'){if(!nearShop())return toast('Go to a 🏪 shop: build one at home or visit the city market');
  if(d.a=='bf'){if(!pay(10))return toast('Not enough money');S.food=Math.min(100,S.food+40)}
  if(d.a=='bw'){if(!pay(5))return toast('Not enough money');S.water=Math.min(100,S.water+40)}
+ if(d.a=='bz'){if(!pay(30))return toast('Fertilizer costs $30');S.fz+=7;fg.forEach(farmLook);toast('🧪 Fertilizer bought! Crops grow for '+Math.ceil(S.fz)+' days',3000)}
  if(d.a=='bt'){if(S.boat)return toast('You already own a boat');if(!pay(1000))return toast('A boat costs $1,000');S.boat=1;toast('You bought a boat! Walk to the shore and tap \u26f5')}
  if(d.a=='bp'){if(!pay(1000000))return toast('A flight costs $1,000,000');S.tk++;toast('Flight ticket bought! Tap \u2708\ufe0f to fly')}
  if(d.a=='rp'){if(!S.cd)return toast('Your car is fine');if(!pay(50))return toast('Repairs cost $50');S.cd=0;toast('Car repaired 🔧')}
@@ -207,7 +227,7 @@ function demo(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e
  S.wood+=r;S.b.splice(S.b.indexOf(b),1);home.remove(g);bg.splice(bg.indexOf(g),1);save();hud();toast('Demolished +'+r+' 🪵')}
 cv.onpointerup=e=>{if(dr&&dr.m<8)buildMode&&where=='h'?(buildMode==1?place(e):buildMode==3?placeTile(e):buildMode==4?placeDec(e):buildMode==5?placeFarm(e):demo(e)):chop(e);dr=null};
 function chop(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);
- if(where=='c'){const n=rc.intersectObjects(npcs,true)[0];if(n){let g=n.object;while(!g.userData.n)g=g.parent;return talk(g)}}
+ {const n=rc.intersectObjects(where=='c'?npcs:isp,true)[0];if(n){let g=n.object;while(!g.userData.n)g=g.parent;return talk(g)}}
  const h=rc.intersectObjects(trees.filter(t=>t.visible&&t.userData.g.visible),true)[0];
  if(where=='h'){const fh=rc.intersectObjects(fg,true)[0];if(fh&&(!h||fh.distance<h.distance))return harvest(fh.object)}
  if(!h)return;let t=h.object;while(!t.userData.tree)t=t.parent;
@@ -249,11 +269,11 @@ function nearShop(){const p=me.position;return where=='c'?Math.hypot(p.x-14,p.z-
 let sleeping=false,bedOf=null,lastClock='';
 const stars=(()=>{const g=new THREE.BufferGeometry(),a=[];for(let i=0;i<300;i++){const u=rnd()*6.28,v=rnd()*1.3+.15,r=220;a.push(Math.cos(u)*Math.cos(v)*r,Math.sin(v)*r,Math.sin(u)*Math.cos(v)*r)}g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2,fog:false,transparent:true,opacity:0}));sc.add(p);return p})();
 const cD=new THREE.Color(0x87ceeb),cN=new THREE.Color(0x070b22),cS=new THREE.Color(0xff9a5a);
-function sky(dt){S.tm+=dt/240*(sleeping?12:1);if(S.tm>=1){S.tm-=1;if(sleeping)wake()}
+function sky(dt){S.tm+=dt/240*(sleeping?12:1);if(S.fz>0){S.fz=Math.max(0,S.fz-dt/240*(sleeping?12:1));if(!S.fz&&S.fm.length)toast('🧪 Your fertilizer ran out — crops stopped growing. Buy more at a 🏪 shop ($30)',4500)}if(S.tm>=1){S.tm-=1;if(sleeping)wake()}
  const h=Math.sin(S.tm*6.2832),k=Math.max(0,Math.min(1,h*2.5+.35)),col=cN.clone().lerp(cD,k);if(Math.abs(h)<.18)col.lerp(cS,.35*(1-Math.abs(h)/.18));
  sc.background.copy(col);sc.fog.color.copy(col);hemi.intensity=.2+.65*k;sun.intensity=.1+.6*k;sun.position.set(Math.cos(S.tm*6.2832)*40,Math.abs(h)*50+10,20);
  stars.material.opacity=1-k;stars.position.copy(me.position);
- const hr=(6+S.tm*24)%24,tx=(h>0?'\u2600\ufe0f ':'\ud83c\udf19 ')+(hr|0)+':'+('0'+(hr%1*60|0)).slice(-2);const t2=tx+(S.job?' · '+S.job:'')+homeTxt();if(t2!==lastClock){lastClock=t2;$('clk').textContent=t2}}
+ const hr=(6+S.tm*24)%24,tx=(h>0?'\u2600\ufe0f ':'\ud83c\udf19 ')+(hr|0)+':'+('0'+(hr%1*60|0)).slice(-2)+(S.fm.length?' · 🧪'+(S.fz>0?Math.ceil(S.fz)+'d':'0'):'');const t2=tx+(S.job?' · '+S.job:'')+homeTxt();if(t2!==lastClock){lastClock=t2;$('clk').textContent=t2}}
 function wake(){if(!sleeping)return;sleeping=false;$('fade').style.opacity=0;me.rotation.set(0,0,0,'XYZ');if(bedOf){const[x,z]=bWld(bedOf,0,1);me.position.set(x,0,z)}toast('Good morning!',2000)}
 function startSleep(b){sleeping=true;bedOf=b;$('fade').style.opacity=.55;const[x,z]=bWld(b,-1.8,.2);me.position.set(x,.65,z);me.rotation.set(-Math.PI/2,bRot(b),0,'YXZ');toast('Zzz\u2026 tap \u23f0 to wake',2500)}
 function slpUI(){let b=null;if(where=='h'&&!sleeping&&!driving){const p=me.position;b=S.b.find(o=>{const[x,z]=bWld(o,-1.8,-1.3);return o.t<2&&Math.hypot(p.x-x,p.z-z)<3.2})||null}
@@ -390,11 +410,11 @@ function carHold(u,dt){const st=u.sp*dt,s=u.ax?sg1:sg0,qq=Math.round(u.p/28)*28,
  for(const o of cars){const v=o.userData;if(v!==u&&v.ax==u.ax&&v.line==u.line&&v.dir==u.dir){const g=(v.p-u.p)*u.dir;if(g>0&&g<5.5)return true}}return false}
 function redRunOld(dt){rrT-=dt;if(!driving||where!='c'||rrT>0)return;const p=me.position,qx=Math.round(p.x/28)*28,qz=Math.round(p.z/28)*28;
  if(Math.abs(qx)<=56&&Math.abs(qz)<=56&&Math.abs(p.x-qx)<4&&Math.abs(p.z-qz)<4){const ax=Math.abs(Math.sin(me.rotation.y))>Math.abs(Math.cos(me.rotation.y))?0:1,s=ax?sg1:sg0;
-  if(s=='r'){rrT=5;if(S.job&&jobKind()=='police')return;pay(20);toast('\ud83d\udea6 Ran a red light! Fined $20',3000);sfx('siren')}}}
+  if(s=='r'){rrT=5;if(noFine())return;pay(20);toast('\ud83d\udea6 Ran a red light! Fined $20',3000);sfx('siren')}}}
 let rrIn=false;
 function redRun(dt){rrT-=dt;if(!driving||where!='c'){rrIn=false;return}const p=me.position,qx=Math.round(p.x/28)*28,qz=Math.round(p.z/28)*28,inn=Math.abs(qx)<=56&&Math.abs(qz)<=56&&Math.abs(p.x-qx)<4&&Math.abs(p.z-qz)<4;
  if(inn&&!rrIn){rrIn=true;const ax=Math.abs(Math.sin(me.rotation.y))>Math.abs(Math.cos(me.rotation.y))?0:1;
-  if(sigS(ax,.4)=='r'&&rrT<=0){rrT=5;if(S.job&&jobKind()=='police')return;pay(20);toast('\ud83d\udea6 Ran a red light! Fined $20',3000);sfx('siren')}}
+  if(sigS(ax,.4)=='r'&&rrT<=0){rrT=5;if(noFine())return;pay(20);toast('\ud83d\udea6 Ran a red light! Fined $20',3000);sfx('siren')}}
  else if(!inn)rrIn=false}
 function carMove(u,c,dt){if(u.v===undefined)u.v=u.sp;const ax=u.ax,cp=c.position,s=ax?sg1:sg0,qq=Math.round(u.p/28)*28,q=(qq-u.p)*u.dir>0?qq:qq+u.dir*28,sd=u.v*u.v/14;let tv=u.sp,blk=false;
  if(Math.abs(q)<=56){const d=(q-u.p)*u.dir;if(s!='g'&&d>=6.4){const gap=d-6.4;if(s=='r'||gap>sd*.8)tv=Math.min(tv,Math.max(0,gap*1.5))}}
@@ -438,6 +458,15 @@ function pedWait(g,n,dt){if(n.thief||where!='c')return false;for(const c of cars
  if(d<4.6||d-st>=4.6)return false;const ca=1-n.ax;if(pedS(ca)!='w')return true;
  const px=g.position.x,pz=g.position.z;for(const c of cars){const v=c.userData;if(v.ax==ca&&(v.v||0)>1&&Math.hypot(c.position.x-px,c.position.z-pz)<11)return true}return false}
 function isCop(){return !!S.job&&jobKind()=='police'}
+// Police, ambulance crews and doctors are never fined (red lights, hitting people, speeding).
+function noFine(){const k=S.job&&jobKind();return k=='police'||k=='amb'||k=='doc'}
+// SPEED LIMIT: 40 km/h in the city. Keyboard drivers cruise at the limit (hold Shift to go faster);
+// on the joystick, speed follows how far you push. Speeding for 2 s gets a $25 ticket (not for emergency workers).
+const LIM=40,KMH=4;let kmh=0,spT=0,tkCd=0;
+function cruise(){if(where!='c'||keys.shift||jx||jy)return 1;return Math.min(1,LIM/KMH/(16.8*(1-S.cd/200)))}
+function spdTick(dt){const e=$('spd');tkCd-=dt;if(!driving){if(e.style.display!='none')e.style.display='none';spT=0;return}
+ const city=where=='c',over=city&&kmh>LIM+2;e.style.display='block';e.className=over?'over':'';e.innerHTML='<b>'+kmh+'</b> km/h'+(city?' <i>'+LIM+'</i>':'');
+ if(over&&!noFine()){spT+=dt;if(spT>2&&tkCd<=0){spT=0;tkCd=10;pay(25);hud();sfx('siren');toast('📸 Speeding! '+kmh+' in a '+LIM+' zone. Fined $25',3000)}}else spT=Math.max(0,spT-dt)}
 function copPay(why){if(!isCop())return;earn(150);save();hud();toast('💵 '+why+' The driver paid you $150',3500)}
 {const g=new THREE.Group();g.add(box(8,4,5,'#cfd8e8',0,2,0),box(8.4,.4,5.4,'#1f3a93',0,4.2,0),box(3,.8,.2,'#1f3a93',0,3.3,-2.6),box(1.4,2.2,.15,'#2a3550',0,1.1,-2.55),box(.8,.5,.8,'#ff2222',-1.5,4.7,0),box(.8,.5,.8,'#2266ff',1.5,4.7,0));g.position.set(19,0,20.5);city.add(g);bubble(g,'\ud83d\ude94 Police',99999);bld.push({x:19,z:20.5,h:4.6,st:1})}
 {const g=new THREE.Group();g.add(box(3.3,.15,3.3,'#555555',0,2.65,0),box(3,.1,3,'#444444',0,.05,0));for(let i=-1;i<=1;i++){g.add(box(.1,2.6,.1,'#888888',i*1.5,1.3,-1.5),box(.1,2.6,.1,'#888888',i*1.5,1.3,1.5),box(.1,2.6,.1,'#888888',-1.5,1.3,i*1.5),box(.1,2.6,.1,'#888888',1.5,1.3,i*1.5))}g.position.set(9.5,0,20.5);city.add(g);bubble(g,'\u26d3\ufe0f Jail',99999);bld.push({x:9.5,z:20.5,h:2.1,st:1})}
@@ -452,30 +481,32 @@ function placeTile(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-
 function delTile(m){const c=m.userData.tile;home.remove(m);tg.splice(tg.indexOf(m),1);S.tl=S.tl.filter(o=>o!==c);S.wood+=1;
  trees.forEach(t=>{const q=t.userData;if(q.g===home&&q.dead&&Math.abs(t.position.x-c[0]*4)<2.1&&Math.abs(t.position.z-c[1]*4)<2.1&&!S.b.some(b=>{const[hx,hz]=bHalf(b);return Math.abs(t.position.x-b.x)<hx+4&&Math.abs(t.position.z-b.z)<hz+3})){q.dead=0;q.hp=3;setTimeout(()=>{if(!q.dead&&!tiled(t.position.x,t.position.z))t.visible=true},8000)}});
  save();hud();toast('Tile removed +1 🪵 — trees can grow back here')}
-// FARM: free plots on the home grid. Crops ripen after GROW ms (real time, so they grow while you are away);
-// tap a ripe plot for free food and it replants itself.
-const GROW=90000,CR=[{n:'Carrots',e:'🥕',c:'#e67e22'},{n:'Tomatoes',e:'🍅',c:'#e74c3c'},{n:'Corn',e:'🌽',c:'#f1c40f'},{n:'Cabbages',e:'🥬',c:'#7ed957'}],fg=[];
+// FARM: free plots on the home grid. Crops only grow while fertilized (🧪 $30 at a shop = 7 game days);
+// they ripen after GROW seconds of game time (faster while you sleep). Tap a ripe plot for food; it replants itself.
+const GROW=90,CR=[{n:'Carrots',e:'🥕',c:'#e67e22'},{n:'Tomatoes',e:'🍅',c:'#e74c3c'},{n:'Corn',e:'🌽',c:'#f1c40f'},{n:'Cabbages',e:'🥬',c:'#7ed957'}],fg=[];
 function farmed(x,z){return S.fm.some(f=>Math.abs(x-f.c[0]*4)<2.1&&Math.abs(z-f.c[1]*4)<2.1)}
-function mkFarm(f){const g=new THREE.Group(),k=CR[f.k]||CR[0];g.position.set(f.c[0]*4,0,f.c[1]*4);g.add(box(3.5,.16,3.5,'#6b4a2b',0,.08,0));
+function mkFarm(f){const g=new THREE.Group(),k=CR[f.k]||CR[0];if(f.g===undefined)f.g=f.t?Math.min(1,(Date.now()-f.t)/90000):0;// older saves used real-time stamps
+ g.position.set(f.c[0]*4,0,f.c[1]*4);const soil=box(3.5,.16,3.5,'#6b4a2b',0,.08,0);g.add(soil);
  const st=[],pr=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){const x=(i-1)*1.05,z=(j-1)*1.05,s=box(.12,.8,.12,'#3f9b3a',x,.55,z),l=box(.5,.08,.5,'#58b84c',x,.95,z),p=box(.38,.38,.38,k.c,x,1.1,z);st.push(s,l);pr.push(p);g.add(s,l,p)}
- g.userData={farm:f,st,pr};home.add(g);fg.push(g);farmLook(g);return g}
-function farmLook(g){const f=g.userData.farm,p=Math.min(1,(Date.now()-f.t)/GROW);g.userData.st.forEach((m,i)=>{const s=.15+.85*p;m.scale.set(s,s,s);m.position.y=i%2?.12+.83*s:.16+.4*s});g.userData.pr.forEach(m=>m.visible=p>=1);g.userData.p=p}
+ g.userData={farm:f,st,pr,soil};home.add(g);fg.push(g);farmLook(g);return g}
+function farmLook(g){const f=g.userData.farm,p=Math.min(1,f.g||0);g.userData.st.forEach((m,i)=>{const s=.15+.85*p;m.scale.set(s,s,s);m.position.y=i%2?.12+.83*s:.16+.4*s});g.userData.pr.forEach(m=>m.visible=p>=1);g.userData.p=p;
+ g.userData.soil.material.color.set(S.fz>0?'#4a3220':'#9b8662')}// dark, rich soil while fertilized; pale and dry without
 S.fm.forEach(mkFarm);
-let ft=0;function farmTick(dt){if((ft+=dt)<.5)return;ft=0;fg.forEach(farmLook)}
+let ft=0;function farmTick(dt){if(S.fz>0){const k=dt*(sleeping?12:1)/GROW;S.fm.forEach(f=>{if(f.g<1)f.g=Math.min(1,f.g+k)})}if((ft+=dt)<.5)return;ft=0;fg.forEach(farmLook)}
 function placeFarm(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);
  const fh=rc.intersectObjects(fg,true)[0];if(fh)return harvest(fh.object);
  const h=rc.intersectObject(isl)[0];if(!h)return;const c=[Math.round(h.point.x/4),Math.round(h.point.z/4)],x=c[0]*4,z=c[1]*4;
  if(Math.hypot(x,z)>S.r-2.5)return toast('Too close to the edge');if(farmed(x,z))return toast('Already a farm plot here');if(tiled(x,z))return toast('Can’t farm on a city tile');
  if(S.b.some(b=>{const[lx,lz]=bLoc(b,x,z);return Math.abs(lx)<T[b.t].w/2+2&&Math.abs(lz)<5}))return toast('Too close to a building');
  if(Math.abs(x)<3&&Math.abs(z-9)<3)return toast('Keep the spawn spot clear');if(S.fm.length>=20)return toast('That’s a big farm! (20 plots max)');
- const f={c,t:Date.now(),k:rnd()*CR.length|0};S.fm.push(f);mkFarm(f);
+ const f={c,g:0,k:rnd()*CR.length|0};S.fm.push(f);mkFarm(f);
  trees.forEach(t=>{if(t.userData.g===home&&Math.abs(t.position.x-x)<2.6&&Math.abs(t.position.z-z)<2.6){t.visible=false;t.userData.dead=1}});
- save();sfx('build');toast('Planted '+CR[f.k].e+' — ripe in 90 seconds',2000)}
+ save();sfx('build');toast('Planted '+CR[f.k].e+(S.fz>0?' — ripe in 90 seconds':' — it needs 🧪 fertilizer to grow ($30 at a 🏪 shop)'),S.fz>0?2000:3500)}
 function harvest(o){let g=o;while(!g.userData.farm)g=g.parent;const f=g.userData.farm,k=CR[f.k]||CR[0];
  if(g.position.distanceTo(me.position)>7)return toast('Walk closer to your crops 🌱');
- if(g.userData.p<1)return toast(k.e+' Growing… ready in '+Math.ceil((1-g.userData.p)*GROW/1000)+'s',1500);
+ if(g.userData.p<1)return toast(S.fz>0?k.e+' Growing… ready in '+Math.ceil((1-g.userData.p)*GROW)+'s':'🧪 Needs fertilizer to grow — buy it at a 🏪 shop ($30, lasts 7 days)',S.fz>0?1500:3500);
  if(S.food>=100)return toast('You’re full! Leave them for later',1500);
- S.food=Math.min(100,S.food+25);f.t=Date.now();f.k=rnd()*CR.length|0;g.userData.pr.forEach(m=>m.material.color.set(CR[f.k].c));farmLook(g);
+ S.food=Math.min(100,S.food+25);f.g=0;delete f.t;f.k=rnd()*CR.length|0;g.userData.pr.forEach(m=>m.material.color.set(CR[f.k].c));farmLook(g);
  sfx('chop');save();toast(k.e+' Harvested '+k.n.toLowerCase()+'! +25 🍖',1800)}
 function delFarm(o){let g=o;while(!g.userData.farm)g=g.parent;home.remove(g);fg.splice(fg.indexOf(g),1);S.fm.splice(S.fm.indexOf(g.userData.farm),1);save();toast('Farm plot removed')}
 function mkCarMesh(c){const g=new THREE.Group();g.add(box(1.9,.7,3.8,c,0,.6,0),box(1.5,.65,1.9,'#99ccff',0,1.25,-.2));[[-1,1.2],[1,1.2],[-1,-1.2],[1,-1.2]].forEach(w=>g.add(box(.3,.6,.7,'#222222',w[0],.3,w[1])));return g}
@@ -488,7 +519,7 @@ function crash(byCar){if(ccd>0)return;ccd=2;shake=.6;sfx('crash');S.cd=Math.min(
  if(byCar)copPay('A car crashed into you!');if(S.cd>=100){toggleCar();toast('Your car is wrecked — repair it at a shop 🔧')}}
 function driveHit(){if(!driving||where!='c'||hit>0)return;const p=me.position;
  for(const c of cars){const u=c.userData;if(!(u.stop>0)&&Math.hypot(p.x-c.position.x,p.z-c.position.z)<2.8){u.stop=2.5;const a=Math.atan2(p.x-c.position.x,p.z-c.position.z),nx=p.x+Math.sin(a)*2,nz=p.z+Math.cos(a)*2;if(!blocked(nx,nz)){p.x=nx;p.z=nz}crash(1);return}}
- for(const g of npcs){const n=g.userData.n;if(!(n.down>0)&&Math.hypot(p.x-g.position.x,p.z-g.position.z)<2){n.down=3;if(!n.name){n.name=pick(NM);n.fr=0}n.fr=0;if(isCop())toast('You hit '+n.name+'! No fine for officers',3000);else{pay(25);toast('You hit '+n.name+'! Fined $25',3000)}bubble(g,'Ouch! Watch it!',3);shake=.3;return}}}
+ for(const g of npcs){const n=g.userData.n;if(!(n.down>0)&&Math.hypot(p.x-g.position.x,p.z-g.position.z)<2){n.down=3;if(!n.name){n.name=pick(NM);n.fr=0}n.fr=0;if(noFine())toast('You hit '+n.name+'! No fine for emergency workers',3000);else{pay(25);toast('You hit '+n.name+'! Fined $25',3000)}bubble(g,'Ouch! Watch it!',3);shake=.3;return}}}
 function startMisOld(){if(mis)return toast('You already have a task');const k=jobKind(),J=JB[k];if(k=='taxi'&&!driving)return toast('Taxi drivers need a car — tap 🚗 first');
  let x=0,z=0;if(where=='c'){const l=(Math.floor(rnd()*5)-2)*28,a=rnd()*100-50;if(rnd()<.5){x=a;z=l}else{x=l;z=a}}else{const a=rnd()*6.28,r=3+rnd()*(S.r-9);x=Math.cos(a)*r;z=Math.sin(a)*r;if(blocked(x,z)){x=0;z=0}}
  const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,40,16,1,true),new THREE.MeshBasicMaterial({color:J.col,transparent:true,opacity:.35,side:THREE.DoubleSide})),box(.8,.8,.8,J.col,0,1,0));g.children[0].position.y=20;
@@ -521,9 +552,10 @@ me.position.set(0,0,9);let t0=0,ph=0;
 function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-t0)/1000,.05);t0=t;
  {const q=me.position;if(blocked(q.x,q.z))for(let r=1;r<20;r++){let f=0;for(let a=0;a<8;a++){const x=q.x+Math.cos(a*.785)*r,z=q.z+Math.sin(a*.785)*r;if(!blocked(x,z)){q.x=x;q.z=z;f=1;break}}if(f)break}}
  let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+jx,iz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+jy;const l=Math.hypot(ix,iz);misTick(dt);audTick(dt,l);
- if(l>.12&&!sleeping&&hit<=0&&!(flying>0)){if(l>1){ix/=l;iz/=l}const s=Math.sin(yaw),c=Math.cos(yaw),dx=ix*c+iz*s,dz=-ix*s+iz*c,sp=(S.food<=0||S.water<=0?3.5:7)*(driving?2.4*(1-S.cd/200):boating?2.2:1)*dt,p=me.position;
+ if(l>.12&&!sleeping&&hit<=0&&!(flying>0)){if(l>1){ix/=l;iz/=l}const s=Math.sin(yaw),c=Math.cos(yaw),dx=ix*c+iz*s,dz=-ix*s+iz*c,sp=(S.food<=0||S.water<=0?3.5:7)*(driving?2.4*(1-S.cd/200)*cruise():boating?2.2:1)*dt,p=me.position;kmh=driving?Math.round(sp/dt*Math.hypot(dx,dz)*KMH):0;
   const bx=blocked(p.x+dx*sp,p.z),bz=blocked(p.x,p.z+dz*sp);if(!bx)p.x+=dx*sp;if(!bz)p.z+=dz*sp;if(driving&&(bx||bz))crash();
-  let da=Math.atan2(dx,dz)-me.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));me.rotation.y+=da*Math.min(1,dt*12);ph+=dt*10;anim(me,ph,.7)}else anim(me,0,0);
+  let da=Math.atan2(dx,dz)-me.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));me.rotation.y+=da*Math.min(1,dt*12);ph+=dt*10;anim(me,ph,.7)}else{anim(me,0,0);kmh=0}
+ if(where=='h')islTick(dt,t);spdTick(dt);
  if(where=='c'){cars.forEach(c=>{const u=c.userData;if(u.stop>0)u.stop-=dt;else carMove(u,c,dt);if(u.p>72)u.p=-72;if(u.p<-72)u.p=72;const o=u.dir*(u.ax?-1.8:1.8);u.ax?c.position.set(u.line+o,0,u.p):c.position.set(u.p,0,u.line+o)});
   npcs.forEach(g=>{const n=g.userData.n;if(n.jail>0){n.jail-=dt;anim(g,0,0);if(n.jail<=0){n.ax=0;n.line=23.75;n.p=9.5;n.talk=0;bubble(g,'I will be good now',3)}return}
  if(n.follow){const dx=me.position.x-g.position.x,dz=me.position.z-g.position.z,d=Math.hypot(dx,dz);if(d>2.2){const s=Math.min(d-2,9*dt);g.position.x+=dx/d*s;g.position.z+=dz/d*s}g.rotation.y=Math.atan2(dx,dz);anim(g,t/100,.5);return}
