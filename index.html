@@ -42,7 +42,7 @@ button{border:1px solid var(--bd);background:var(--pn);color:var(--fg);border-ra
 <script type="module">
 import * as THREE from 'three';
 const $=i=>document.getElementById(i),rnd=Math.random,pick=a=>a[rnd()*a.length|0];
-const S={name:'Hero',skin:'#f1c27d',shirt:'#e74c3c',pants:'#2c3e50',hat:1,hc:'#e67e22',house:null,fl:1,wood:0,b:[],r:14,bt:1,gold:0,silver:0,cash:0,food:100,water:100,tm:.2,hp:100,job:null,js:{},car:0,cc:'#e74c3c',cd:0,tl:[],g:'boy',boat:0,tk:0,snd:1,mus:1,dc:[],dt:0,acc:[],fon:0,fm:[],fz:0,crop:0};
+const S={name:'Hero',skin:'#f1c27d',shirt:'#e74c3c',pants:'#2c3e50',hat:1,hc:'#e67e22',house:null,fl:1,wood:0,b:[],r:14,bt:1,gold:0,silver:0,cash:0,food:100,water:100,tm:.2,hp:100,job:null,js:{},car:0,cc:'#e74c3c',cd:0,tl:[],g:'boy',boat:0,tk:0,snd:1,mus:1,dc:[],dt:0,acc:[],fon:0,fm:[],fz:0,crop:0,fzb:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('supercity')||'{}'))}catch(e){}
 if(S.house){S.b.push({x:S.house[0],z:S.house[1],t:S.fl>1?1:0,c:S.hc});S.house=null}
 const save=()=>{try{localStorage.setItem('supercity',JSON.stringify(S))}catch(e){}};
@@ -56,7 +56,7 @@ function fit(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/inn
 addEventListener('resize',fit);fit();
 const M=c=>new THREE.MeshLambertMaterial({color:c});
 const box=(w,h,d,c,x=0,y=0,z=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);return m};
-const trees=[],hud=()=>$('hud').textContent='🪵 '+S.wood+' 💰$'+(S.cash+S.silver*5+S.gold*50)+' 🥇'+S.gold+' 🥈'+S.silver+' 💵'+S.cash+(S.crop?' 🧺'+S.crop:'')+(working>0?' ⚒'+Math.ceil(working):'')+(buildMode?(buildMode==1?' 📍':buildMode==3?' 🧱':buildMode==4?' 🛋️':buildMode==5?' 🌱':' 🗑'):'');
+const trees=[],hud=()=>$('hud').textContent='🪵 '+S.wood+' 💰$'+(S.cash+S.silver*5+S.gold*50)+' 🥇'+S.gold+' 🥈'+S.silver+' 💵'+S.cash+(S.crop?' 🧺'+S.crop:'')+(S.fzb?' 🧪×'+S.fzb:'')+(working>0?' ⚒'+Math.ceil(working):'')+(buildMode?(buildMode==1?' 📍':buildMode==3?' 🧱':buildMode==4?' 🛋️':buildMode==5?' 🌱':' 🗑'):'');
 function tree(g,x,z,s=1){const t=new THREE.Group();t.position.set(x,0,z);const k=box(.5*s,2*s,.5*s,'#6b4423',0,s,0),l=new THREE.Mesh(new THREE.ConeGeometry(1.6*s,4*s,8),M('#2e8b57'));l.position.y=3.5*s;t.add(k,l);t.userData={tree:1,hp:3,g:g};g.add(t);trees.push(t)}
 // see-through trees: fade any tree standing between the camera and the hero
 const ftV=new THREE.Vector3();
@@ -82,7 +82,7 @@ function makeChar(o){const g=new THREE.Group();
  if(A.includes('sc'))g.add(box(.72,.18,.48,'#e74c3c',0,2.08,0),box(.18,.5,.1,'#e74c3c',.2,1.8,.26));
  if(A.includes('wg'))g.add(box(.1,1,.6,'#ffffff',-.3,1.9,-.35),box(.1,1,.6,'#ffffff',.3,1.9,-.35));
  if(A.includes('wt'))aL.add(box(.3,.12,.3,'#222222',0,-.8,0),box(.2,.02,.2,'#88ccff',0,-.74,0));
- if(A.includes('fl')){aR.add(box(.14,.14,.5,'#333333',0,-.9,.25),box(.12,.12,.06,'#ffee88',0,-.9,.5));const sp=new THREE.SpotLight(0xfff2c0,0,55,.5,.4);sp.position.set(.5,1.4,.4);const tg2=new THREE.Object3D();tg2.position.set(.5,.6,12);g.add(sp,tg2);sp.target=tg2;spt=sp}
+ if(A.includes('fl')){aR.add(box(.14,.14,.5,'#333333',0,-.9,.25),box(.12,.12,.06,'#ffee88',0,-.9,.5));const sp=new THREE.SpotLight(0xfff6d8,0,110,.62,.35);sp.decay=.4;sp.position.set(.5,1.4,.4);const tg2=new THREE.Object3D();tg2.position.set(.5,.6,12);g.add(sp,tg2);sp.target=tg2;spt=sp}
  if(o.g=='girl'){const hc='#5a3a1a';g.add(box(.7,.26,.7,hc,0,2.8,0),box(.7,.75,.16,hc,0,2.45,-.34),box(.16,.55,.5,hc,-.38,2.45,-.05),box(.16,.55,.5,hc,.38,2.45,-.05),box(1,.4,.6,o.shirt,0,1.2,0))}
  if(o.jh){g.add(box(.68,.2,.68,o.jh,0,2.78,0));if(o.jt)g.add(box(.5,.45,.5,o.jh,0,3.1,0))}
  g.userData={l:[lL,lR],a:[aL,aR],spot:spt};return g}
@@ -195,7 +195,7 @@ function panel(w){const p=$('pn');if(open==w){shut();return}open=w;p.style.displ
  :`<div class="r">🎨${sw('hc',HC)}</div><div class="r">${[0,1,2,3].map(i=>`<button class="s${S.bt==i?' on':''}" data-a="t${i}">${['🛖','🏠','🏢','🏪'][i]}</button>`).join('')}<button class="s" data-a="dco">🛋️</button><button class="s" data-a="tl">🧱</button><button class="s" data-a="fm">🌱</button><button class="s" data-a="dm">🗑</button><button class="s" data-a="ex">🏝</button><button class="s" data-a="pl">📍</button><button class="s" id="i1">ⓘ</button></div>`}
 $('pn').oninput=e=>{if(e.target.id=='nm'){S.name=e.target.value;save()}};
 $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,w=open;
- if(b.id=='i1')return toast(w=='d'?'Pick furniture, then tap your island or inside a building to place it. Tap an item again to rotate it. 🗑 mode removes an item and refunds its full price. Prices run from $8 to $150.':w=='g'?'Move: joystick or WASD · Look: drag (up = sky) · Zoom: mouse wheel. Top: 🎨 style · 🏠 build · 🛒 shop · 💼 jobs · ⚙️ settings. Bottom right: 🏙/🏝 travel · 💬 talk, plus 🚗 ⛵ ✈️ 🛌 🔦 when you can use them. City speed limit is 40 km/h: keyboard drivers cruise at the limit (hold Shift to go faster), speeding costs $25. Police, firefighters, doctors and ambulance crews are never fined. Here: boy or girl, 🔊 sound, 🎵 music.':w=='j'?'Pick or type any job, tap ⚒ for a task and follow the beacon (taxi drivers need a car; city tasks pay 1.5×). You get a uniform and level up every 5 tasks. 🌾 Farmers harvest their own farm and sell the 🧺 crops at a shop. Police, firefighters, doctors and ambulance crews are never fined.':w=='n'?'💬 chat, 👋 wave, 🎁 give 1 🪵, 🪵 sell 1 🪵. Friends pay more than the market.':w=='m'?'Sell 🪵 for $6 each; buy 🍖 ($10, +40), 💧 ($5, +40) and 🧪 fertilizer ($30, makes your farm grow for 7 days). ↩️ refunds the car, boat, flight tickets and unused fertilizer for your money back (park, dock or land first). Farmers sell their 🧺 crops here for $8 each. Works near a 🏪 shop or the city market stall. At 0 food or water you move at half speed. ⛵ boat $1,000 (sail around the island), ✈️ flight $1,000,000 (one trip).':w=='c'?'Pick colors and a hat to restyle your hero. Everything saves automatically. Tap the accessories to wear them; 🔦 is a flashlight you can switch on and off.':'Chop trees for 🪵. Pick a color and a building (🛖 8, 🏠 15, 🏢 30, 🏪 12 wood), tap 📍, then tap the island as often as you like. 🗑 demolishes for half back. 🏝 upgrades to a bigger island (pay 🪵 wood, or 💵 cash if you are short), up to 140 m wide. Sell 🪵 at a 🏪 shop (🛒 in the top bar). 🧱 city tiles (2 🪵) stop trees growing; 🗑 removes them. 🌱 plants a free farm plot. Crops only grow while fertilized (🧪 $30 at a shop, lasts 7 days); then they ripen in 90 seconds. Tap ripe crops for 🍖 food. They replant themselves.');
+ if(b.id=='i1')return toast(w=='d'?'Pick furniture, then tap your island or inside a building to place it. Tap an item again to rotate it. 🗑 mode removes an item and refunds its full price. Tap a ⛲ fountain (outside build mode) for a free drink of water. Prices run from $8 to $150.':w=='g'?'Move: joystick or WASD · Look: drag (up = sky) · Zoom: mouse wheel. Top: 🎨 style · 🏠 build · 🛒 shop · 💼 jobs · ⚙️ settings. Bottom right: 🏙/🏝 travel · 💬 talk, plus 🚗 ⛵ ✈️ 🛌 🔦 when you can use them. City speed limit is 40 km/h: keyboard drivers cruise at the limit (hold Shift to go faster), speeding costs $25. Police, firefighters, doctors and ambulance crews are never fined. Here: boy or girl, 🔊 sound, 🎵 music.':w=='j'?'Pick or type any job, tap ⚒ for a task and follow the beacon (taxi drivers need a car; city tasks pay 1.5×). You get a uniform and level up every 5 tasks. 🌾 Farmers harvest their own farm and sell the 🧺 crops at a shop. Police, firefighters, doctors and ambulance crews are never fined.':w=='n'?'💬 chat, 👋 wave, 🎁 give 1 🪵, 🪵 sell 1 🪵. Friends pay more than the market.':w=='m'?'Sell 🪵 for $6 each; buy 🍖 ($10, +40), 💧 ($5, +40) and 🧪 fertilizer ($30: it goes in your inventory, then tap your plants to make them grow for 7 days). ↩️ refunds the car, boat, flight tickets and unopened fertilizer for your money back (park, dock or land first). Farmers sell their 🧺 crops here for $8 each. Works near a 🏪 shop or the city market stall. At 0 food or water you move at half speed. ⛵ boat $1,000 (sail around the island), ✈️ flight $1,000,000 (one trip).':w=='c'?'Pick colors and a hat to restyle your hero. Everything saves automatically. Tap the accessories to wear them; 🔦 is a flashlight you can switch on and off.':'Chop trees for 🪵. Pick a color and a building (🛖 8, 🏠 15, 🏢 30, 🏪 12 wood), tap 📍, then tap the island as often as you like. 🗑 demolishes for half back. 🏝 upgrades to a bigger island (pay 🪵 wood, or 💵 cash if you are short), up to 140 m wide. Sell 🪵 at a 🏪 shop (🛒 in the top bar). 🧱 city tiles (2 🪵) stop trees growing; 🗑 removes them. 🌱 plants a free farm plot. Crops only grow while fertilized: buy 🧪 at a shop ($30), then tap your plants to use it (lasts 7 days). Then they ripen in 90 seconds. Tap ripe crops for 🍖 food. They replant themselves.');
  if(d.k){S[d.k]=d.k=='hat'?+d.v:d.v;save();d.k=='hc'||setMe()}
  if(d.ac){const i=S.acc.indexOf(d.ac);if(i<0)S.acc.push(d.ac);else S.acc.splice(i,1);if(d.ac=='fl'&&i<0)S.fon=1;save();setMe();me.visible=!driving}
  if(d.a&&/^t\d$/.test(d.a)){S.bt=+d.a[1];save();toast(T[S.bt].n+' · 🪵 '+T[S.bt].c)}
@@ -218,7 +218,7 @@ $('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.da
  if(d.a=='bw'){if(!pay(5))return toast('Not enough money');S.water=Math.min(100,S.water+40)}
  if(d.a=='c1'||d.a=='ca'){const n=d.a=='ca'?S.crop:Math.min(1,S.crop);if(!n)return toast('No 🧺 crops to sell');S.crop-=n;earn(n*8);toast('Sold '+n+' 🧺 for $'+n*8)}
  if(d.a&&d.a.startsWith('rf')){const r=refund(d.a.slice(2));if(r)toast(r,3000)}
- if(d.a=='bz'){if(!pay(30))return toast('Fertilizer costs $30');S.fz+=7;fg.forEach(farmLook);toast('🧪 Fertilizer bought! Crops grow for '+Math.ceil(S.fz)+' days',3000)}
+ if(d.a=='bz'){if(!pay(30))return toast('Fertilizer costs $30');S.fzb=(S.fzb||0)+1;hud();toast('🧪 Fertilizer is in your inventory (×'+S.fzb+'). Tap your plants to use it',3500)}
  if(d.a=='bt'){if(S.boat)return toast('You already own a boat');if(!pay(1000))return toast('A boat costs $1,000');S.boat=1;toast('You bought a boat! Walk to the shore and tap \u26f5')}
  if(d.a=='bp'){if(!pay(1000000))return toast('A flight costs $1,000,000');S.tk++;toast('Flight ticket bought! Tap \u2708\ufe0f to fly')}
  if(d.a=='rp'){if(!S.cd)return toast('Your car is fine');if(!pay(50))return toast('Repairs cost $50');S.cd=0;toast('Car repaired 🔧')}
@@ -253,6 +253,7 @@ function demo(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e
 cv.onpointerup=e=>{if(dr&&dr.m<8)buildMode&&where=='h'?(buildMode==1?place(e):buildMode==3?placeTile(e):buildMode==4?placeDec(e):buildMode==5?placeFarm(e):demo(e)):chop(e);dr=null};
 function chop(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);
  {const n=rc.intersectObjects(where=='c'?npcs:isp,true)[0];if(n){let g=n.object;while(!g.userData.n)g=g.parent;return talk(g)}}
+ if(where=='h'){const dh=rc.intersectObjects(dg,true)[0];if(dh){let g=dh.object;while(!g.userData.dec)g=g.parent;if(DC[g.userData.dec.t].n=='Fountain')return drink(g)}}
  const h=rc.intersectObjects(trees.filter(t=>t.visible&&t.userData.g.visible),true)[0];
  if(where=='h'){const fh=rc.intersectObjects(fg,true)[0];if(fh&&(!h||fh.distance<h.distance))return harvest(fh.object)}
  if(!h)return;let t=h.object;while(!t.userData.tree)t=t.parent;
@@ -291,12 +292,12 @@ let vt=0;function vit(dt){farmTick(dt);S.food=Math.max(0,S.food-dt/18*(sleeping?
 function earn(v){sfx('coin');const g=v/50|0;v-=g*50;const s=v/5|0;v-=s*5;S.gold+=g;S.silver+=s;S.cash+=v}
 function pay(c){if(S.cash+S.silver*5+S.gold*50<c)return 0;let r=c,u=Math.min(S.cash,r);S.cash-=u;r-=u;if(r>0){u=Math.min(S.silver,Math.ceil(r/5));S.silver-=u;r-=u*5}if(r>0){u=Math.min(S.gold,Math.ceil(r/50));S.gold-=u;r-=u*50}if(r<0)S.cash-=r;sfx('buy');return 1}
 // REFUNDS (at a shop): give back something you bought for your money. Food, water and repairs are used up, so they can't be refunded.
-function rfRow(){const rf=[S.car&&['car','🚗','$200'],S.boat&&['boat','⛵','$1,000'],S.tk>0&&['tk','✈️','$1,000,000'],S.fz>=1&&['fz','🧪','$'+Math.floor(S.fz/7*30)]].filter(Boolean);
+function rfRow(){const rf=[S.car&&['car','🚗','$200'],S.boat&&['boat','⛵','$1,000'],S.tk>0&&['tk','✈️','$1,000,000'],S.fzb>0&&['fz','🧪','$30'+(S.fzb>1?' ×'+S.fzb:'')]].filter(Boolean);
  return`<div class="r">↩️ ${rf.length?rf.map(r=>`<button class="s" data-a="rf${r[0]}">${r[1]}</button>${r[2]}`).join(' '):'Nothing to refund'}</div>`}
 function refund(k){if(k=='car'){if(!S.car)return'';if(driving)return'Park the car first';S.car=0;S.cd=0;if(myCar){sc.remove(myCar);myCar=null}earn(200);return'↩️ Car refunded: +$200'}
  if(k=='boat'){if(!S.boat)return'';if(boating)return'Dock the boat first';S.boat=0;if(boat){sc.remove(boat);boat=null}earn(1000);return'↩️ Boat refunded: +$1,000'}
  if(k=='tk'){if(!(S.tk>0))return'';if(flying>0)return'Land first';S.tk--;earn(1000000);return'↩️ Flight ticket refunded: +$1,000,000'}
- if(k=='fz'){const v=Math.floor(S.fz/7*30);if(!v)return'Not enough fertilizer left to refund';S.fz=0;fg.forEach(farmLook);earn(v);return'↩️ Unused fertilizer refunded: +$'+v}return''}
+ if(k=='fz'){if(!(S.fzb>0))return'';S.fzb--;earn(30);hud();return'↩️ Fertilizer bag refunded: +$30'}/* unopened bags only; fertilizer on the plants is used up */return''}
 function nearShop(){const p=me.position;return where=='c'?Math.hypot(p.x-14,p.z-14)<11:S.b.some(b=>b.t==3&&Math.hypot(p.x-b.x,p.z-b.z)<9)}
 let sleeping=false,bedOf=null,lastClock='';
 const stars=(()=>{const g=new THREE.BufferGeometry(),a=[];for(let i=0;i<300;i++){const u=rnd()*6.28,v=rnd()*1.3+.15,r=220;a.push(Math.cos(u)*Math.cos(v)*r,Math.sin(v)*r,Math.sin(u)*Math.cos(v)*r)}g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2,fog:false,transparent:true,opacity:0}));sc.add(p);return p})();
@@ -381,7 +382,7 @@ function startMis(a){if(mis)return a?0:toast('You already have a task');const k=
   st=[{g,r:4,drive:1,msg:'\ud83d\ude95 A passenger wants a taxi!',done(){clr(g);q.talk=9999;g.visible=false}},{x:p0.x,z:p0.z,r:4,drive:1,msg:'Take the passenger to the drop-off',done(){q.talk=0;q.ax=0;q.line=p0.z;q.p=p0.x;g.visible=true;bubble(g,'Thanks!',3);mis.extra=Math.floor(Math.hypot(p0.x-d0.x,p0.z-d0.z)/8)}}]}
  else if(k=='art'){const f=bf();mark(f.x,f.z,'\ud83c\udfa8 Blank wall');st=[{x:f.x,z:f.z,hold:3,act:'Painting a mural\u2026',msg:'\ud83c\udfa8 Someone wants a mural! Go to the marked wall',done(){city.add(box(4,2.5,.12,new THREE.Color().setHSL(rnd(),.7,.55),f.b.x,4+rnd()*3,f.b.z+f.sg*(f.b.h-.44)))}}]}
  else if(k=='wood'){n=3;st=[{x:0,z:0,msg:'\ud83e\udeb5 Lumber order! Chop 3 trees'}];hint=''}
- else if(k=='farm'){if(!S.fm.length)return a?0:toast('Plant \ud83c\udf31 farm plots first (\ud83c\udfe0 Build menu), then buy \ud83e\uddea fertilizer');if(!(S.fz>0))return a?0:toast('Your crops need \ud83e\uddea fertilizer to grow \u2014 buy it at a \ud83c\udfea shop ($30)');
+ else if(k=='farm'){if(!S.fm.length)return a?0:toast('Plant \ud83c\udf31 farm plots first (\ud83c\udfe0 Build menu), then buy \ud83e\uddea fertilizer');if(!(S.fz>0)&&!S.fzb)return a?0:toast('Your crops need \ud83e\uddea fertilizer to grow \u2014 buy it at a \ud83c\udfea shop ($30)');
   n=Math.min(3,S.fm.length);st=[{x:0,z:0,msg:'\ud83c\udf3e Harvest order! Harvest '+n+' ripe crops, then sell them at a \ud83c\udfea shop'}];hint=''}
  else st=[{...rp(),hold:2,act:'Working\u2026',msg:'Go to the first work spot'},{...rp(),hold:2,act:'Working\u2026',msg:'Now go to the second work spot'}];
  const g2=new THREE.Group();g2.add(new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,40,16,1,true),new THREE.MeshBasicMaterial({color:J.col,transparent:true,opacity:.35,side:THREE.DoubleSide})),box(.8,.8,.8,J.col,0,1,0));g2.children[0].position.y=20;g2.visible=k!='wood'&&k!='farm';(C?city:home).add(g2);
@@ -493,8 +494,12 @@ function placeDec(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1
  const h=rc.intersectObject(isl)[0];if(!h)return;const x=Math.round(h.point.x*2)/2,z=Math.round(h.point.z*2)/2;if(Math.hypot(x,z)>S.r-1.5)return toast('Too close to the edge');
  const it=DC[S.dt];if(!pay(it.c))return toast('Need $'+it.c+' for a '+it.n);
  const inb=S.b.some(b=>{const[lx,lz]=bLoc(b,x,z);return Math.abs(lx)<T[b.t].w/2-.3&&Math.abs(lz)<2.6}),d={t:S.dt,x,z,y:(inb||tiled(x,z))?.12:0,r:0};S.dc.push(d);dg.push(mkDec(d));save();hud();sfx('build')}
+// A fountain you bought gives a small, free drink of water when you tap it nearby.
+let drinkCd=0;function drink(g){if(g.position.distanceTo(me.position)>5)return toast('Walk closer to the fountain ⛲');
+ if(S.water>=100)return toast('You’re not thirsty',1200);const now=performance.now();if(now<drinkCd)return;drinkCd=now+800;
+ S.water=Math.min(100,S.water+12);$('wb').style.width=S.water+'%';sfx('ui');save();toast('⛲ You drink a bit of water +12 💧',1400)}
 function delDec(m){let g=m;while(!g.userData.dec)g=g.parent;const d=g.userData.dec;S.dc.splice(S.dc.indexOf(d),1);dg.splice(dg.indexOf(g),1);home.remove(g);const r=DC[d.t].c;earn(r);save();hud();toast('↩️ Refunded '+DC[d.t].n+' +$'+r)}// furniture gives your money back in full
-function accTick(){const sp=me.userData.spot;if(sp)sp.intensity=S.fon?2.6:0;$('fl').style.display=S.acc.includes('fl')?'block':'none';$('fl').style.outline=S.fon?'2px solid #f1c40f':'none'}
+function accTick(){const sp=me.userData.spot;if(sp)sp.intensity=S.fon?5:0;$('fl').style.display=S.acc.includes('fl')?'block':'none';$('fl').style.outline=S.fon?'2px solid #f1c40f':'none'}
 const pedL=[],PM={w:new THREE.MeshBasicMaterial({color:'#ffffff'}),d:new THREE.MeshBasicMaterial({color:'#ff6a00'}),o:new THREE.MeshBasicMaterial({color:'#3a2200'})},PG=new THREE.BoxGeometry(.26,.34,.26);
 for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)SGP.forEach(p=>{const x=i*28+p[0],z=j*28+p[1],m=new THREE.Mesh(PG,PM.d);if(p[2]==0)m.position.set(x,3.0,z-Math.sign(p[1])*.3);else m.position.set(x-Math.sign(p[0])*.3,3.0,z);city.add(m);pedL.push({m,a:p[2]})});
 function pedS(a){const t=sigT%24,r=(t-(a?22:10)+24)%24;return r<14?(r<1?'d':r<11?'w':'f'):'d'}
@@ -547,10 +552,12 @@ function placeFarm(e){rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-
  if(Math.abs(x)<3&&Math.abs(z-9)<3)return toast('Keep the spawn spot clear');if(S.fm.length>=20)return toast('That’s a big farm! (20 plots max)');
  const f={c,g:0,k:rnd()*CR.length|0};S.fm.push(f);mkFarm(f);
  trees.forEach(t=>{if(t.userData.g===home&&Math.abs(t.position.x-x)<2.6&&Math.abs(t.position.z-z)<2.6){t.visible=false;t.userData.dead=1}});
- save();sfx('build');toast('Planted '+CR[f.k].e+(S.fz>0?' — ripe in 90 seconds':' — it needs 🧪 fertilizer to grow ($30 at a 🏪 shop)'),S.fz>0?2000:3500)}
+ save();sfx('build');toast('Planted '+CR[f.k].e+(S.fz>0?' — ripe in 90 seconds':' — it needs 🧪 fertilizer to grow: buy it at a 🏪 shop ($30), then tap your plants'),S.fz>0?2000:3500)}
 function harvest(o){let g=o;while(!g.userData.farm)g=g.parent;const f=g.userData.farm,k=CR[f.k]||CR[0];
+ // tapping a plant uses a fertilizer bag from the inventory when the farm isn't fertilized
+ if(g.position.distanceTo(me.position)<=7&&!(S.fz>0)&&S.fzb>0){S.fzb--;S.fz=7;fg.forEach(farmLook);save();hud();sfx('build');if(g.userData.p<1)return toast('🧪 Fertilized! Your crops grow for 7 days'+(S.fzb?' (×'+S.fzb+' left)':''),3000)}
  if(g.position.distanceTo(me.position)>7)return toast('Walk closer to your crops 🌱');
- if(g.userData.p<1)return toast(S.fz>0?k.e+' Growing… ready in '+Math.ceil((1-g.userData.p)*GROW)+'s':'🧪 Needs fertilizer to grow — buy it at a 🏪 shop ($30, lasts 7 days)',S.fz>0?1500:3500);
+ if(g.userData.p<1)return toast(S.fz>0?k.e+' Growing… ready in '+Math.ceil((1-g.userData.p)*GROW)+'s':'🧪 Needs fertilizer to grow — buy 🧪 at a 🏪 shop ($30), then tap your plants',S.fz>0?1500:3500);
  const fmr=S.job&&jobKind()=='farm';// farmers put the harvest in their basket to sell; everyone else eats it
  if(!fmr&&S.food>=100)return toast('You’re full! Leave them for later',1500);
  if(fmr){S.crop=(S.crop||0)+1;if(mis&&mis.k=='farm')mis.n--}else S.food=Math.min(100,S.food+25);f.g=0;delete f.t;f.k=rnd()*CR.length|0;g.userData.pr.forEach(m=>m.material.color.set(CR[f.k].c));farmLook(g);
