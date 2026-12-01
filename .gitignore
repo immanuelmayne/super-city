@@ -25,3 +25,4 @@ desktop.ini
 # Secrets
 .env
 .env.*
+.immanicraft/

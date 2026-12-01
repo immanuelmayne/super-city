@@ -12,6 +12,16 @@ island, chop trees, visit the city, get any job, drive, sail and fly.
 
 Progress is saved on the device.
 
+## ImmaniVerse
+**ImmaniVerse** (https://immanuelmayne.github.io/super-city/immaniverse/) is the hub where all of
+Immani's games are played from one site: Super City and ImmaniCraft.
+- `immaniverse/` - the hub pages; the game list is in `immaniverse/games.js`
+- `scripts/build-immaniverse.mjs` - copies the hub, plus the ImmaniCraft game from its own
+  repository, into `dist/immaniverse/`. Locally, with ImmaniCraft cloned next to this repo:
+  `npm run build:immaniverse`
+- The Web workflow rebuilds it on every push to `main` and once a day, so ImmaniCraft
+  updates show up automatically.
+
 ## How it is built
 - `index.html` - the whole game (HTML, CSS and one JavaScript module)
 - `public/` - files copied as-is: web app manifest, service worker (offline play), icons
